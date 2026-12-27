@@ -1,0 +1,815 @@
+﻿
+@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    .home-page {
+        overflow: hidden;
+        background: linear-gradient(180deg, #f7f2ff 0%, #ffffff 35%, #f8f5ff 100%);
+    }
+
+    /* HERO */
+
+    .hero-section {
+        background: radial-gradient(circle at 85% 20%, rgba(211, 195, 241, .55), transparent 35%), radial-gradient(circle at 15% 85%, rgba(210, 226, 250, .55), transparent 35%), linear-gradient(125deg, #f5efff 0%, #eee8fb 48%, #e6edfc 100%);
+        padding: 75px 0 85px;
+        position: relative;
+    }
+
+    .hero-content {
+        max-width: 590px;
+    }
+
+    .hero-label {
+        display: inline-block;
+        background: #e8def8;
+        color: #6845a2;
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .5px;
+        margin-bottom: 22px;
+    }
+
+    .hero-title {
+        font-size: clamp(38px, 5vw, 61px);
+        line-height: 1.12;
+        font-weight: 800;
+        color: #29213d;
+        letter-spacing: -2px;
+        margin-bottom: 22px;
+    }
+
+        .hero-title span {
+            color: #7651b5;
+        }
+
+    .hero-description {
+        font-size: 17px;
+        line-height: 1.8;
+        color: #777087;
+        max-width: 520px;
+        margin-bottom: 30px;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .hero-btn {
+        display: inline-block;
+        padding: 13px 25px;
+        border-radius: 10px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .25s ease;
+    }
+
+    .hero-btn-primary {
+        color: white;
+        background: #7651b5;
+        box-shadow: 0 7px 18px rgba(118,81,181,.2);
+    }
+
+        .hero-btn-primary:hover {
+            color: white;
+            background: #5d3d96;
+            transform: translateY(-3px);
+        }
+
+    .hero-btn-secondary {
+        color: #6845a2;
+        background: white;
+        border: 1px solid #ded2f0;
+    }
+
+        .hero-btn-secondary:hover {
+            color: #5d3d96;
+            background: #f8f5fd;
+            transform: translateY(-3px);
+        }
+
+    /* HERO ILLUSTRATION */
+
+    .hero-visual {
+        min-height: 440px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    .hero-artwork {
+        width: 100%;
+        max-width: 540px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-width: 540px;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+        object-fit: contain;
+        border-radius: 24px;
+    }
+
+    /* GENERAL SECTIONS */
+
+    .section-padding {
+        padding: 85px 0;
+    }
+
+    .section-heading {
+        font-size: 35px;
+        font-weight: 800;
+        color: #302641;
+        letter-spacing: -.8px;
+        margin-bottom: 12px;
+    }
+
+    .section-description {
+        color: #817a90;
+        max-width: 570px;
+        margin: 0 auto;
+        line-height: 1.8;
+    }
+
+    /* EXPLORE SKILLS */
+
+    .skills-section {
+        background: linear-gradient(145deg, #fbf9ff, #f1eafb, #f9f5ff);
+    }
+
+    .category-card {
+        height: 100%;
+        min-height: 225px;
+        padding: 30px 27px;
+        border-radius: 25px;
+        border: 1px solid rgba(255,255,255,.85);
+        transition: all .3s ease;
+        box-shadow: 0 10px 25px rgba(65,45,95,.07);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .category-card::after {
+            content: "";
+            position: absolute;
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            right: -42px;
+            bottom: -48px;
+            background: rgba(255,255,255,.27);
+        }
+
+        .category-card:hover {
+            transform: translateY(-9px);
+            box-shadow: 0 19px 38px rgba(65,45,95,.15);
+        }
+
+        .category-card h5 {
+            font-size: 19px;
+            font-weight: 800;
+            color: #302641;
+            margin-bottom: 10px;
+        }
+
+        .category-card p {
+            font-size: 13.5px;
+            color: #655e73;
+            margin: 0 0 19px;
+            line-height: 1.7;
+            max-width: 260px;
+        }
+
+    .category-icon {
+        width: 57px;
+        height: 57px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 22px;
+        background: rgba(255,255,255,.65);
+        color: #65439f;
+        box-shadow: 0 5px 13px rgba(65,45,95,.07);
+    }
+
+        .category-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    .category-link {
+        position: relative;
+        z-index: 2;
+        color: #5d3d96;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+        .category-link:hover {
+            color: #38205f;
+        }
+
+    /* CATEGORY COLORS PRESERVED */
+
+    .category-programming {
+        background: linear-gradient(135deg, #dceeff, #c6e1fb);
+    }
+
+    .category-design {
+        background: linear-gradient(135deg, #fce4d7, #f8d1c1);
+    }
+
+    .category-data {
+        background: linear-gradient(135deg, #e5defb, #d4c8f4);
+    }
+
+    .category-language {
+        background: linear-gradient(135deg, #d8f3e9, #c2e9dc);
+    }
+
+    .category-business {
+        background: linear-gradient(135deg, #fff0cf, #f8dfaa);
+    }
+
+    .category-other {
+        background: linear-gradient(135deg, #f5e1f4, #eacdeb);
+    }
+
+    /* HOW IT WORKS */
+
+    .how-section {
+        background: linear-gradient(135deg, #eee5fa, #f7f1fc 50%, #e8def7);
+        position: relative;
+    }
+
+    .step-card {
+        text-align: center;
+        padding: 35px 25px;
+        height: 100%;
+        min-height: 285px;
+        border-radius: 25px;
+        border: 1px solid rgba(255,255,255,.8);
+        box-shadow: 0 12px 28px rgba(80,54,125,.09);
+        transition: all .3s ease;
+        position: relative;
+    }
+
+        .step-card:hover {
+            transform: translateY(-9px);
+            box-shadow: 0 20px 38px rgba(80,54,125,.16);
+        }
+
+    /* STEP COLORS PRESERVED */
+
+    .step-one {
+        background: linear-gradient(145deg, #e1edff, #cdddfb);
+    }
+
+    .step-two {
+        background: linear-gradient(145deg, #eadffc, #d9c9f5);
+    }
+
+    .step-three {
+        background: linear-gradient(145deg, #d9f2e9, #c1e8dc);
+    }
+
+    .step-icon {
+        width: 75px;
+        height: 75px;
+        border-radius: 23px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        background: rgba(255,255,255,.75);
+        box-shadow: 0 7px 17px rgba(65,45,95,.08);
+        color: #65439f;
+    }
+
+        .step-icon svg {
+            width: 36px;
+            height: 36px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    .step-number {
+        display: inline-flex;
+        width: 35px;
+        height: 35px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #7651b5;
+        color: white;
+        font-size: 14px;
+        font-weight: 800;
+        margin-bottom: 17px;
+        box-shadow: 0 4px 12px rgba(90,60,145,.2);
+    }
+
+    .step-card h5 {
+        font-weight: 800;
+        font-size: 18px;
+        color: #342b47;
+        margin-bottom: 12px;
+    }
+
+    .step-card p {
+        font-size: 14px;
+        color: #70677f;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    .step-arrow {
+        position: absolute;
+        top: 48%;
+        right: -23px;
+        transform: translateY(-50%);
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: white;
+        color: #7651b5;
+        font-size: 23px;
+        font-weight: 700;
+        z-index: 3;
+        box-shadow: 0 5px 15px rgba(80,54,125,.1);
+    }
+
+    /* CALL TO ACTION */
+
+    .cta-section {
+        padding: 80px 20px;
+        text-align: center;
+        background: linear-gradient(120deg, #56358f, #7954b3 50%, #a184d0);
+        color: white;
+        border-radius: 28px;
+        margin-top: 10px;
+        margin-bottom: 80px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 18px 40px rgba(101,67,159,.2);
+    }
+
+        .cta-section::before {
+            content: "";
+            position: absolute;
+            width: 290px;
+            height: 290px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 50%;
+            top: -145px;
+            left: -75px;
+        }
+
+        .cta-section::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 50%;
+            bottom: -130px;
+            right: -45px;
+        }
+
+        .cta-section h2 {
+            color: white;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section p {
+            color: #eee6fa;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            font-size: 16px;
+        }
+
+    .cta-btn {
+        display: inline-block;
+        padding: 14px 30px;
+        background: white;
+        color: #6845a2;
+        border-radius: 12px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: .25s ease;
+        position: relative;
+        z-index: 1;
+    }
+
+        .cta-btn:hover {
+            color: #5d3d96;
+            background: #f3edfb;
+            transform: translateY(-3px);
+        }
+
+    /* RESPONSIVE */
+
+    @@media (max-width: 991px) {
+        .step-arrow {
+            display: none;
+        }
+    }
+
+    @@media (max-width: 767px) {
+        .hero-section {
+            padding: 50px 0;
+        }
+
+        .hero-visual {
+            min-height: 320px;
+            margin-top: 25px;
+        }
+
+        .section-padding {
+            padding: 55px 0;
+        }
+
+        .section-heading {
+            font-size: 28px;
+        }
+
+        .category-card {
+            min-height: 205px;
+        }
+
+        .step-card {
+            min-height: auto;
+        }
+
+        .cta-section {
+            padding: 60px 18px;
+        }
+
+            .cta-section h2 {
+                font-size: 27px;
+            }
+    }
+</style>
+
+<div class="home-page">
+
+    <!-- HERO SECTION -->
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6">
+                    <div class="hero-content">
+
+                        <div class="hero-label">
+                            A COMMUNITY BUILT ON SHARED KNOWLEDGE
+                        </div>
+
+                        <h1 class="hero-title">
+                            Don't Just Learn.
+                            <span>Exchange Skills.</span>
+                        </h1>
+
+                        <p class="hero-description">
+                            Discover what you can learn from others and share
+                            what you already know. Connect with fellow students,
+                            exchange skills and grow together with Exovia.
+                        </p>
+
+                        <div class="hero-actions">
+
+                            @if (!User.Identity!.IsAuthenticated)
+                            {
+                                <a asp-area="Identity"
+                                   asp-page="/Account/Register"
+                                   class="hero-btn hero-btn-primary">
+                                    Get Started
+                                </a>
+
+                                <a href="#explore"
+                                   class="hero-btn hero-btn-secondary">
+                                    Explore Skills
+                                </a>
+                            }
+                            else if (User.IsInRole("Admin"))
+                            {
+                                <a asp-controller="Admin"
+                                   asp-action="Dashboard"
+                                   class="hero-btn hero-btn-primary">
+                                    Go to Dashboard
+                                </a>
+                            }
+                            else
+                            {
+                                <a asp-controller="Student"
+                                   asp-action="Dashboard"
+                                   class="hero-btn hero-btn-primary">
+                                    Go to Dashboard
+                                </a>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEW HERO IMAGE: OLD SVG REMOVED -->
+
+                <div class="col-lg-6">
+                    <div class="hero-visual">
+                        <div class="hero-artwork">
+
+                            <img src="~/Images/exovia-student-exchange-illustration.png"
+                                 alt="Two students exchanging skills using their laptops"
+                                 class="hero-image"
+                                 asp-append-version="true" />
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPLORE SKILLS -->
+
+    <section class="section-padding skills-section" id="explore">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h2 class="section-heading">Explore Skills</h2>
+                <p class="section-description">
+                    Everyone has something to teach and something to learn.
+                    Find a skill that matches your interests.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="category-card category-programming">
+                        <div class="category-icon">
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="8 8 4 12 8 16" />
+                                <polyline points="16 8 20 12 16 16" />
+                                <line x1="14" y1="5" x2="10" y2="19" />
+                            </svg>
+                        </div>
+                        <h5>Programming</h5>
+                        <p>Learn coding, web development and software skills.</p>
+                        <a href="#how-it-works" class="category-link">Explore category →</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="category-card category-design">
+                        <div class="category-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                                <path d="M18 13l-3-3" />
+                                <path d="M2 7h12" />
+                                <path d="M2 12h8" />
+                                <path d="M2 17h5" />
+                            </svg>
+                        </div>
+                        <h5>Graphic Design</h5>
+                        <p>Explore visual design, creativity and digital art.</p>
+                        <a href="#how-it-works" class="category-link">Explore category →</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="category-card category-data">
+                        <div class="category-icon">
+                            <svg viewBox="0 0 24 24">
+                                <line x1="4" y1="19" x2="4" y2="10" />
+                                <line x1="10" y1="19" x2="10" y2="5" />
+                                <line x1="16" y1="19" x2="16" y2="13" />
+                                <line x1="22" y1="19" x2="22" y2="3" />
+                                <line x1="2" y1="19" x2="23" y2="19" />
+                            </svg>
+                        </div>
+                        <h5>Data Science</h5>
+                        <p>Discover data analysis, visualization and AI skills.</p>
+                        <a href="#how-it-works" class="category-link">Explore category →</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="category-card category-language">
+                        <div class="category-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 5h12" />
+                                <path d="M9 3v2" />
+                                <path d="M5 5c0 6 4 10 9 12" />
+                                <path d="M13 5c0 5-3 9-8 12" />
+                                <path d="M15 19l3-8 3 8" />
+                                <path d="M16 16h4" />
+                            </svg>
+                        </div>
+                        <h5>Languages</h5>
+                        <p>Practice communication and learn new languages.</p>
+                        <a href="#how-it-works" class="category-link">Explore category →</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="category-card category-business">
+                        <div class="category-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="7" width="18" height="14" rx="2" />
+                                <path d="M8 7V4h8v3" />
+                                <path d="M3 12h18" />
+                                <path d="M10 12v2h4v-2" />
+                            </svg>
+                        </div>
+                        <h5>Business</h5>
+                        <p>Build knowledge in marketing and entrepreneurship.</p>
+                        <a href="#how-it-works" class="category-link">Explore category →</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="category-card category-other">
+                        <div class="category-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 3v18" />
+                                <path d="M3 12h18" />
+                                <path d="M5.6 5.6l12.8 12.8" />
+                                <path d="M18.4 5.6L5.6 18.4" />
+                            </svg>
+                        </div>
+                        <h5>Other Skills</h5>
+                        <p>Share your unique talents and discover new interests.</p>
+                        <a href="#how-it-works" class="category-link">Explore category →</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW EXOVIA WORKS -->
+
+    <section class="section-padding how-section" id="how-it-works">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h2 class="section-heading">How Exovia Works</h2>
+                <p class="section-description">
+                    Three simple steps to begin your skill exchange journey.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="step-card step-one">
+
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="4" />
+                                <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" />
+                                <path d="M19 8v6" />
+                                <path d="M16 11h6" />
+                            </svg>
+                        </div>
+
+                        <div class="step-number">01</div>
+
+                        <h5>Create Your Profile</h5>
+
+                        <p>
+                            Join Exovia and tell the community about yourself
+                            and the skills you want to learn.
+                        </p>
+
+                        <div class="step-arrow">→</div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="step-card step-two">
+
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="10.5" cy="10.5" r="6.5" />
+                                <line x1="15.5" y1="15.5" x2="21" y2="21" />
+                                <path d="M8 10h5" />
+                                <path d="M10.5 7.5v5" />
+                            </svg>
+                        </div>
+
+                        <div class="step-number">02</div>
+
+                        <h5>Find Your Match</h5>
+
+                        <p>
+                            Discover students who offer the skills you need
+                            and are interested in what you can teach.
+                        </p>
+
+                        <div class="step-arrow">→</div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="step-card step-three">
+
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="17" rx="2" />
+                                <line x1="7" y1="2" x2="7" y2="6" />
+                                <line x1="17" y1="2" x2="17" y2="6" />
+                                <line x1="3" y1="9" x2="21" y2="9" />
+                                <path d="M8 13h3" />
+                                <path d="M8 17h3" />
+                                <path d="M15 13h2" />
+                            </svg>
+                        </div>
+
+                        <div class="step-number">03</div>
+
+                        <h5>Exchange and Grow</h5>
+
+                        <p>
+                            Connect, share knowledge and develop new skills
+                            together.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="container">
+        <div class="cta-section">
+
+            <h2>Ready to Share What You Know?</h2>
+
+            <p>
+                Your next learning opportunity could be just one connection away.
+            </p>
+
+            @if (!User.Identity!.IsAuthenticated)
+            {
+                <a asp-area="Identity"
+                   asp-page="/Account/Register"
+                   class="cta-btn">
+                    Join Exovia Today
+                </a>
+            }
+            else if (User.IsInRole("Admin"))
+            {
+                <a asp-controller="Admin"
+                   asp-action="Dashboard"
+                   class="cta-btn">
+                    Visit Dashboard
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Student"
+                   asp-action="Dashboard"
+                   class="cta-btn">
+                    Visit Dashboard
+                </a>
+            }
+
+        </div>
+    </section>
+
+</div>
+```

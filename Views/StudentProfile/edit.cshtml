@@ -1,0 +1,267 @@
+﻿@model Exovia.ViewModels.StudentProfileViewModel
+
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<style>
+    .edit-page {
+        min-height: 85vh;
+        padding: 45px 15px;
+        background: #f5f3ff;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .edit-card {
+        max-width: 750px;
+        margin: auto;
+        padding: 35px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 12px 35px rgba(42,31,91,.08);
+    }
+
+        .edit-card h2 {
+            color: #31216e;
+            font-weight: 750;
+        }
+
+        .edit-card p {
+            color: #77738c;
+        }
+
+    .form-label {
+        color: #302653;
+        font-weight: 600;
+    }
+
+    .form-control {
+        border: 1px solid #e5e0f2;
+        border-radius: 10px;
+        padding: 11px;
+    }
+
+        .form-control:focus {
+            border-color: #7354d6;
+            box-shadow: 0 0 0 3px rgba(115,84,214,.12);
+        }
+
+    .save-btn {
+        background: #6043c6;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 25px;
+        font-weight: 600;
+    }
+
+        .save-btn:hover {
+            background: #432b9c;
+        }
+
+    .back-btn {
+        color: #6043c6;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .picture-box {
+        background: #faf9ff;
+        border: 1px solid #eeeaf8;
+        border-radius: 15px;
+        padding: 22px;
+        margin-bottom: 25px;
+    }
+
+    .picture-preview {
+        width: 115px;
+        height: 115px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #e5ddff;
+        display: block;
+        margin-bottom: 15px;
+    }
+
+    .upload-btn {
+        display: inline-block;
+        background: #ede9fe;
+        color: #6043c6;
+        padding: 10px 18px;
+        border-radius: 9px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+        .upload-btn:hover {
+            background: #ddd4ff;
+        }
+</style>
+
+<div class="edit-page">
+    <div class="edit-card">
+
+        <h2>Edit Your Profile</h2>
+        <p>Update your information and tell other students about yourself.</p>
+
+        <form asp-action="Edit"
+              method="post"
+              enctype="multipart/form-data">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <!-- Profile Picture Upload -->
+            <div class="picture-box">
+
+                <label class="form-label">Profile Picture</label>
+
+                <img id="picturePreview"
+                     src="@Model.ProfilePicture"
+                     class="picture-preview"
+                     alt="Profile Picture"
+                     style="@(string.IsNullOrEmpty(Model.ProfilePicture) ? "display:none;" : "")" />
+
+                <label for="ProfileImage" class="upload-btn">
+                    Choose Picture
+                </label>
+
+                <input asp-for="ProfileImage"
+                       type="file"
+                       accept=".jpg,.jpeg,.png,.webp"
+                       class="d-none"
+                       id="ProfileImage" />
+
+                <div class="text-muted small mt-2">
+                    JPG, JPEG, PNG or WEBP. Maximum size: 2 MB.
+                </div>
+
+                <span asp-validation-for="ProfileImage"
+                      class="text-danger"></span>
+
+            </div>
+
+            <!-- Full Name -->
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input asp-for="FullName"
+                       class="form-control"
+                       required />
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input asp-for="Email"
+                       class="form-control"
+                       readonly />
+            </div>
+
+            <!-- Institution -->
+            <div class="mb-3">
+                <label class="form-label">Institution</label>
+                <input asp-for="Institution"
+                       class="form-control" />
+            </div>
+
+            <!-- Department -->
+            <div class="mb-3">
+                <label class="form-label">Department</label>
+                <input asp-for="Department"
+                       class="form-control"
+                       placeholder="e.g. Data Science" />
+            </div>
+
+            <!-- Semester -->
+            <div class="mb-3">
+                <label class="form-label">Current Semester</label>
+                <input asp-for="Semester"
+                       type="number"
+                       min="1"
+                       max="12"
+                       class="form-control"
+                       placeholder="e.g. 2" />
+
+                <span asp-validation-for="Semester"
+                      class="text-danger"></span>
+            </div>
+
+            <!-- Introduction -->
+            <div class="mb-4">
+                <label class="form-label">About Me</label>
+                <textarea asp-for="Introduction"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Introduce yourself to other students..."></textarea>
+            </div>
+
+            <button type="submit" class="save-btn">
+                Save Changes
+            </button>
+
+            <a asp-action="Index" class="back-btn ms-3">
+                Cancel
+            </a>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const input = document.querySelector("#ProfileImage");
+            const preview = document.querySelector("#picturePreview");
+
+            if (!(input instanceof HTMLInputElement) ||
+                !(preview instanceof HTMLImageElement)) {
+                return;
+            }
+
+            input.addEventListener("change", function () {
+
+                const file = input.files?.[0];
+
+                if (!file) {
+                    return;
+                }
+
+                const allowedTypes = [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp"
+                ];
+
+                if (!allowedTypes.includes(file.type)) {
+                    alert("Please select a JPG, PNG or WEBP image.");
+                    input.value = "";
+                    return;
+                }
+
+                if (file.size > 2 * 1024 * 1024) {
+                    alert("Image size must not exceed 2 MB.");
+                    input.value = "";
+                    return;
+                }
+
+                const reader = new FileReader();
+
+                reader.addEventListener("load", function () {
+
+                    if (typeof reader.result === "string") {
+                        preview.src = reader.result;
+                        preview.style.display = "block";
+                    }
+
+                });
+
+                reader.readAsDataURL(file);
+
+            });
+
+        });
+    </script>
+}

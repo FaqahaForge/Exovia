@@ -1,0 +1,389 @@
+﻿@model IEnumerable<Exovia.Models.Message>
+
+@{
+    ViewData["Title"] = "Chat";
+
+    var request = ViewBag.Request as Exovia.Models.LearningRequest;
+
+    var currentUserId = User.FindFirst(
+        System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+    var otherStudent = request?.SenderId == currentUserId
+        ? request?.Receiver
+        : request?.Sender;
+}
+
+<style>
+    .chat-page {
+        max-width: 950px;
+        margin: 30px auto;
+        color: #342b48;
+    }
+
+    .chat-header {
+        background: linear-gradient(120deg, #d8d0f0, #ded5f2, #e9def7);
+        padding: 25px 30px;
+        border-radius: 20px 20px 0 0;
+        border: 1px solid #e5dcf1;
+    }
+
+        .chat-header h3 {
+            color: #443263;
+            font-weight: 750;
+            margin-bottom: 5px;
+        }
+
+        .chat-header p {
+            color: #665879;
+            margin: 0;
+        }
+
+    .chat-box {
+        background: #fbf9ff;
+        border: 1px solid #e5dcf1;
+        border-top: none;
+        padding: 25px;
+        min-height: 420px;
+        max-height: 550px;
+        overflow-y: auto;
+    }
+
+    .message-row {
+        display: flex;
+        margin-bottom: 16px;
+    }
+
+        .message-row.mine {
+            justify-content: flex-end;
+        }
+
+        .message-row.theirs {
+            justify-content: flex-start;
+        }
+
+    .message-bubble {
+        max-width: 75%;
+        padding: 12px 17px;
+        border-radius: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .mine .message-bubble {
+        background: linear-gradient(120deg, #6845a2, #9676c9);
+        color: white;
+        border-bottom-right-radius: 4px;
+    }
+
+    .theirs .message-bubble {
+        background: white;
+        color: #443263;
+        border: 1px solid #e5dcf1;
+        border-bottom-left-radius: 4px;
+    }
+
+    .message-time {
+        display: block;
+        font-size: 11px;
+        margin-top: 6px;
+        opacity: .75;
+        text-align: right;
+    }
+
+    .report-btn {
+        display: block;
+        margin-top: 8px;
+        margin-left: auto;
+        border: none;
+        background: transparent;
+        color: #b44b65;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .report-btn:hover {
+            color: #8f2945;
+            text-decoration: underline;
+        }
+
+    .chat-form {
+        display: flex;
+        gap: 12px;
+        padding: 20px;
+        background: white;
+        border: 1px solid #e5dcf1;
+        border-top: none;
+        border-radius: 0 0 20px 20px;
+    }
+
+        .chat-form textarea {
+            flex: 1;
+            resize: none;
+            border: 1px solid #ded3ef;
+            border-radius: 12px;
+            padding: 12px 15px;
+            outline: none;
+            min-height: 48px;
+        }
+
+            .chat-form textarea:focus {
+                border-color: #9676c9;
+                box-shadow: 0 0 0 3px rgba(118, 81, 181, .1);
+            }
+
+    .send-btn {
+        background: linear-gradient(120deg, #6845a2, #9676c9);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 0 24px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .send-btn:hover {
+            opacity: .9;
+        }
+
+    .empty-chat {
+        text-align: center;
+        padding: 120px 10px;
+        color: #827493;
+    }
+
+    .back-link {
+        display: inline-block;
+        color: #6845a2;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+
+    .alert-message {
+        padding: 12px 16px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+
+    .success-message {
+        background: #e5f5eb;
+        color: #28643c;
+    }
+
+    .error-message {
+        background: #fdebed;
+        color: #9b3041;
+    }
+
+    .report-form {
+        display: none;
+        margin-top: 10px;
+        padding: 13px;
+        background: #fff8fa;
+        border: 1px solid #f0d6df;
+        border-radius: 12px;
+        color: #443263;
+    }
+
+        .report-form select,
+        .report-form textarea {
+            width: 100%;
+            margin-bottom: 9px;
+            padding: 9px;
+            border: 1px solid #e5dcf1;
+            border-radius: 8px;
+        }
+
+        .report-form textarea {
+            resize: vertical;
+            min-height: 65px;
+        }
+
+    .submit-report {
+        background: #a8425d;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 15px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .cancel-report {
+        background: #eee8f5;
+        color: #59466e;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 15px;
+        cursor: pointer;
+    }
+
+    @@media (max-width: 600px) {
+        .chat-form {
+            flex-direction: column;
+        }
+
+        .send-btn {
+            padding: 13px;
+        }
+
+        .message-bubble {
+            max-width: 90%;
+        }
+    }
+</style>
+
+<div class="chat-page">
+
+    <a asp-controller="Messages"
+       asp-action="Index"
+       class="back-link">
+        ← Back to Messages
+    </a>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert-message success-message">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert-message error-message">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="chat-header">
+        <h3>@(otherStudent?.FullName ?? "Student Chat")</h3>
+        <p>Skill: @(request?.Skill?.Name ?? "Exchange Conversation")</p>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+
+        @if (Model.Any())
+        {
+            foreach (var message in Model)
+            {
+                var isMine = message.SenderId == currentUserId;
+
+                <div class="message-row @(isMine ? "mine" : "theirs")">
+                    <div class="message-bubble">
+
+                        <div>@message.Content</div>
+
+                        <span class="message-time">
+                            @message.SentAt.ToString("dd MMM, hh:mm tt")
+
+                            @if (isMine && message.IsRead)
+                            {
+                                <span> · Read</span>
+                            }
+                        </span>
+
+                        @if (!isMine)
+                        {
+                            <button type="button"
+                                    class="report-btn"
+                                    onclick="toggleReportForm(@message.Id)">
+                                ⚑ Report Message
+                            </button>
+
+                            <div class="report-form" id="report-@message.Id">
+
+                                <form asp-controller="Messages"
+                                      asp-action="ReportMessage"
+                                      method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="messageId"
+                                           value="@message.Id" />
+
+                                    <label><strong>Why are you reporting this message?</strong></label>
+
+                                    <select name="reason" required>
+                                        <option value="">Select a reason</option>
+                                        <option value="Harassment">Harassment</option>
+                                        <option value="Abusive Language">Abusive Language</option>
+                                        <option value="Spam">Spam</option>
+                                        <option value="Inappropriate Content">Inappropriate Content</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+
+                                    <textarea name="description"
+                                              maxlength="500"
+                                              placeholder="Additional details (optional)"></textarea>
+
+                                    <button type="submit" class="submit-report">
+                                        Submit Report
+                                    </button>
+
+                                    <button type="button"
+                                            class="cancel-report"
+                                            onclick="toggleReportForm(@message.Id)">
+                                        Cancel
+                                    </button>
+
+                                </form>
+                            </div>
+                        }
+
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-chat">
+                <h4>Start Your Conversation</h4>
+                <p>Send your first message to begin discussing your skill exchange.</p>
+            </div>
+        }
+
+    </div>
+
+    <form asp-controller="Messages"
+          asp-action="Send"
+          method="post"
+          class="chat-form">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden"
+               name="requestId"
+               value="@request?.Id" />
+
+        <textarea name="content"
+                  placeholder="Write your message..."
+                  required
+                  maxlength="2000"></textarea>
+
+        <button type="submit" class="send-btn">
+            Send
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+    function toggleReportForm(messageId) {
+        var form = document.getElementById("report-" + messageId);
+
+        if (form) {
+            form.style.display =
+                form.style.display === "block" ? "none" : "block";
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var chatBox = document.getElementById("chatBox");
+
+        if (chatBox) {
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    });
+</script>

@@ -1,0 +1,113 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<Exovia.Models.ApplicationUser> SignInManager
+@inject UserManager<Exovia.Models.ApplicationUser> UserManager
+
+@{
+    var currentUser = SignInManager.IsSignedIn(User)
+        ? await UserManager.GetUserAsync(User)
+        : null;
+
+    var displayName = string.IsNullOrWhiteSpace(currentUser?.FullName)
+        ? User.Identity?.Name
+        : currentUser.FullName;
+}
+
+<ul class="navbar-nav align-items-lg-center">
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item dropdown">
+
+            <a class="nav-link profile-dropdown-toggle"
+               href="#"
+               id="profileDropdown"
+               role="button"
+               data-bs-toggle="dropdown"
+               aria-expanded="false"
+               aria-label="Profile menu">
+
+                <span style="font-weight: 700; font-size: 14px;">
+                    @displayName
+                </span>
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="25"
+                     height="25"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="9" r="3"></circle>
+                    <path d="M6.5 19a6 6 0 0 1 11 0"></path>
+
+                </svg>
+
+                <span class="profile-chevron">⌄</span>
+
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-end exovia-profile-menu"
+                aria-labelledby="profileDropdown">
+
+                @if (User.IsInRole("Student"))
+                {
+                    <li>
+                        <a class="dropdown-item"
+                           asp-controller="StudentProfile"
+                           asp-action="Index">
+                            My Profile
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item"
+                           asp-controller="Skills"
+                           asp-action="Index">
+                            My Skills
+                        </a>
+                    </li>
+
+                    <li><hr class="dropdown-divider" /></li>
+                }
+
+                <li>
+                    <form class="m-0"
+                          asp-area="Identity"
+                          asp-page="/Account/Logout"
+                          asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+
+                        <button type="submit" class="dropdown-item logout-item">
+                            Logout
+                        </button>
+
+                    </form>
+                </li>
+
+            </ul>
+
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link"
+               asp-area="Identity"
+               asp-page="/Account/Register">
+                Register
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link"
+               asp-area="Identity"
+               asp-page="/Account/Login">
+                Login
+            </a>
+        </li>
+    }
+
+</ul>

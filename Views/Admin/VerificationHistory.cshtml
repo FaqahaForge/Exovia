@@ -1,0 +1,197 @@
+﻿@model IEnumerable<Exovia.Models.Verification>
+
+@{
+    ViewData["Title"] = "Verification History";
+}
+
+<div class="history-page">
+
+    <div class="page-header">
+        <div>
+            <h2>Verification History</h2>
+            <p>View all submitted skill verification records.</p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="PendingVerifications"
+           class="back-link">Pending Requests →</a>
+    </div>
+
+    <div class="history-card">
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                No verification records found.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Skill</th>
+                            <th>Category</th>
+                            <th>Submitted</th>
+                            <th>Status</th>
+                            <th>Admin Remarks</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @(item.User?.FullName ?? item.User?.Email ?? "Unknown")
+                                </td>
+
+                                <td>
+                                    @(item.Skill?.Name ?? "Skill Deleted")
+                                </td>
+
+                                <td>
+                                    @(item.Skill?.Category?.Name ?? "-")
+                                </td>
+
+                                <td>
+                                    @(item.SubmittedAt?.ToString("dd MMM yyyy") ?? "-")
+                                </td>
+
+                                <td>
+                                    @if (item.Status == "Verified")
+                                    {
+                                        <span class="status verified">Verified</span>
+                                    }
+                                    else if (item.Status == "Rejected")
+                                    {
+                                        <span class="status rejected">Rejected</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status pending">@item.Status</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @(string.IsNullOrWhiteSpace(item.AdminRemarks)
+                                        ? "-"
+                                        : item.AdminRemarks)
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+</div>
+
+<style>
+    .history-page {
+        background: #f8f7fc;
+        padding: 30px;
+        border-radius: 20px;
+        min-height: 75vh;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+        .page-header h2 {
+            color: #35264e;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .page-header p {
+            color: #898197;
+            font-size: 14px;
+            margin: 0;
+        }
+
+    .back-link {
+        color: #7651b5;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+    .history-card {
+        background: white;
+        border-radius: 16px;
+        padding: 20px;
+        border: 1px solid #eee9f5;
+        overflow: hidden;
+    }
+
+    .history-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 750px;
+    }
+
+        .history-table th {
+            background: #f4f0fa;
+            color: #60458e;
+            padding: 15px;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .history-table td {
+            padding: 16px 15px;
+            border-bottom: 1px solid #f0edf4;
+            color: #514960;
+            font-size: 13px;
+        }
+
+    .status {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .verified {
+        background: #dff3e9;
+        color: #347b5d;
+    }
+
+    .rejected {
+        background: #f8e2e5;
+        color: #a84455;
+    }
+
+    .pending {
+        background: #fff0cf;
+        color: #986d24;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 45px 15px;
+        color: #898197;
+    }
+
+    @@media(max - width: 650px)
+
+    {
+        .history-page {
+            padding: 15px;
+        }
+
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+</style>

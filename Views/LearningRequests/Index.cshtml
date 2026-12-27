@@ -1,0 +1,715 @@
+﻿@model Exovia.ViewModels.ExchangeRequestsViewModel
+
+@{
+    ViewData["Title"] = "Exchange Requests";
+}
+
+<style>
+    .requests-page {
+        max-width: 1150px;
+        margin: 25px auto;
+        color: #3e3452;
+    }
+
+    .requests-header {
+        background: linear-gradient(120deg, #d8d0f0, #ded5f2, #e9def7);
+        border: 1px solid #d9cdec;
+        border-radius: 22px;
+        padding: 35px;
+        color: #443263;
+        margin-bottom: 28px;
+        box-shadow: 0 8px 22px rgba(92, 65, 135, .09);
+    }
+
+        .requests-header h2 {
+            font-weight: 750;
+            margin-bottom: 8px;
+            color: #443263;
+        }
+
+        .requests-header p {
+            margin: 0;
+            color: #66577f;
+        }
+
+    .header-label {
+        display: inline-block;
+        background: rgba(255,255,255,.55);
+        border: 1px solid rgba(118,81,181,.12);
+        color: #6845a2;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 13px;
+    }
+
+    .request-alert {
+        padding: 13px 17px;
+        border-radius: 11px;
+        margin-bottom: 18px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .success-alert {
+        background: #def3e9;
+        color: #26764f;
+    }
+
+    .error-alert {
+        background: #fde7e9;
+        color: #b44757;
+    }
+
+    .request-summary {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    .summary-card {
+        background: #fff;
+        border: 1px solid #e5dcf1;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 5px 18px rgba(70, 48, 105, .045);
+    }
+
+        .summary-card span {
+            color: #81758f;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .summary-card h3 {
+            font-size: 28px;
+            font-weight: 750;
+            margin: 7px 0 0;
+            color: #6845a2;
+        }
+
+        .summary-card.sent {
+            border-left: 4px solid #9676c9;
+        }
+
+        .summary-card.received {
+            border-left: 4px solid #67b99b;
+        }
+
+    .requests-tabs {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 22px;
+        flex-wrap: wrap;
+    }
+
+    .request-tab {
+        border: 1px solid #ded3ef;
+        background: #fff;
+        color: #6845a2;
+        padding: 12px 23px;
+        border-radius: 12px;
+        font-weight: 650;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+        .request-tab.active {
+            background: linear-gradient(120deg, #7651b5, #9676c9);
+            color: white;
+            border-color: #7651b5;
+            box-shadow: 0 4px 12px rgba(118, 81, 181, .18);
+        }
+
+        .request-tab:hover:not(.active) {
+            background: #f0eafa;
+            color: #543782;
+        }
+
+    .request-section {
+        display: none;
+    }
+
+        .request-section.active {
+            display: block;
+        }
+
+    .request-card {
+        background: #fff;
+        border: 1px solid #e5dcf1;
+        border-radius: 17px;
+        padding: 23px;
+        margin-bottom: 15px;
+        box-shadow: 0 5px 18px rgba(70, 48, 105, .045);
+        transition: .2s;
+    }
+
+        .request-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(70, 48, 105, .09);
+        }
+
+        .request-card h5 {
+            color: #443263;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+    .request-info {
+        color: #81758f;
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .request-type {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        background: #eee7f9;
+        color: #65439f;
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 8px;
+    }
+
+    .two-sided-type {
+        background: #e5f5ef;
+        color: #39866a;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .status-pending {
+        background: #fff2d9;
+        color: #986b19;
+    }
+
+    .status-accepted {
+        background: #def3e9;
+        color: #26764f;
+    }
+
+    .status-rejected {
+        background: #fde7e9;
+        color: #b44757;
+    }
+
+    .status-completed {
+        background: #e5defb;
+        color: #65439f;
+    }
+
+    .request-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 18px;
+    }
+
+    .action-btn {
+        display: inline-block;
+        border: none;
+        border-radius: 9px;
+        padding: 9px 16px;
+        font-size: 13px;
+        font-weight: 650;
+        text-decoration: none;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .view-profile-btn {
+        background: #eee7f9;
+        color: #65439f;
+    }
+
+        .view-profile-btn:hover {
+            background: #ded2f1;
+            color: #4e327f;
+        }
+
+    .accept-btn {
+        background: #def3e9;
+        color: #26764f;
+    }
+
+        .accept-btn:hover {
+            background: #c6ead9;
+        }
+
+    .reject-btn {
+        background: #fde7e9;
+        color: #b44757;
+    }
+
+        .reject-btn:hover {
+            background: #fbd3d8;
+        }
+
+    .complete-btn {
+        background: linear-gradient(120deg, #6845a2, #9676c9);
+        color: white;
+    }
+
+        .complete-btn:hover {
+            opacity: .9;
+            color: white;
+        }
+
+    .action-btn:focus {
+        outline: 2px solid #7651b5;
+        outline-offset: 2px;
+    }
+
+    .completion-info {
+        margin-top: 16px;
+        padding: 13px 16px;
+        border-radius: 11px;
+        background: #f2eef9;
+        color: #65439f;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+        .completion-info.completed {
+            background: #def3e9;
+            color: #26764f;
+        }
+
+    .request-date {
+        color: #968ba5;
+        font-size: 12px;
+        border-top: 1px solid #eee8f5;
+        padding-top: 12px;
+        margin-top: 15px;
+    }
+
+    .empty-state {
+        background: linear-gradient(135deg, #fff, #f0eafa);
+        border: 1px dashed #ded3ef;
+        border-radius: 17px;
+        padding: 48px 20px;
+        text-align: center;
+        color: #81758f;
+    }
+
+        .empty-state h5 {
+            color: #6845a2;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .empty-state p {
+            margin: 0;
+        }
+
+    @@media (max-width: 600px) {
+        .requests-header {
+            padding: 25px 20px;
+        }
+
+        .request-summary {
+            gap: 10px;
+        }
+
+        .summary-card {
+            padding: 15px;
+        }
+
+            .summary-card h3 {
+                font-size: 23px;
+            }
+
+        .request-card {
+            padding: 17px;
+        }
+
+        .request-tab {
+            padding: 10px 15px;
+        }
+    }
+</style>
+
+<div class="requests-page">
+
+    <div class="requests-header">
+        <span class="header-label">STUDENT CONNECTIONS</span>
+        <h2>Exchange Requests</h2>
+        <p>Connect with students and turn your skills into shared learning experiences.</p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="request-alert success-alert">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="request-alert error-alert">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="request-summary">
+        <div class="summary-card sent">
+            <span>Sent Requests</span>
+            <h3>@Model.SentRequests.Count</h3>
+        </div>
+
+        <div class="summary-card received">
+            <span>Received Requests</span>
+            <h3>@Model.ReceivedRequests.Count</h3>
+        </div>
+    </div>
+
+    <div class="requests-tabs">
+        <button type="button"
+                id="sentTab"
+                class="request-tab active"
+                onclick="showSentRequests()">
+            Sent Requests
+        </button>
+
+        <button type="button"
+                id="receivedTab"
+                class="request-tab"
+                onclick="showReceivedRequests()">
+            Received Requests
+        </button>
+    </div>
+
+    <!-- SENT REQUESTS -->
+    <div id="sent" class="request-section active">
+
+        @if (Model.SentRequests.Any())
+        {
+            foreach (var request in Model.SentRequests)
+            {
+                var statusClass = request.Status == "Accepted"
+                    ? "status-accepted"
+                    : request.Status == "Rejected"
+                        ? "status-rejected"
+                        : request.Status == "Completed"
+                            ? "status-completed"
+                            : "status-pending";
+
+                <div class="request-card">
+
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                        <div>
+                            <h5>@request.Skill?.Name</h5>
+
+                            <div class="request-info">
+                                Sent to: @(request.Receiver?.FullName ?? request.Receiver?.Email ?? "Student")
+                            </div>
+
+                            @if (request.RequestType == "TwoSided")
+                            {
+                                <div class="request-info">
+                                    Your offered skill: @request.OfferedSkillName
+                                </div>
+                            }
+
+                            <span class="request-type @(request.RequestType == "TwoSided" ? "two-sided-type" : "")">
+                                @(request.RequestType == "OneSided" ? "One-Sided Exchange" : "Two-Sided Exchange")
+                            </span>
+                        </div>
+
+                        <span class="status-badge @statusClass">
+                            @request.Status
+                        </span>
+                    </div>
+
+                    @if (request.Status == "Accepted")
+                    {
+                        <div class="completion-info">
+                            @if (request.SenderCompleted && request.ReceiverCompleted)
+                            {
+                                <span>Both students confirmed completion.</span>
+                            }
+                            else if (request.SenderCompleted)
+                            {
+                                <span>You confirmed completion. Waiting for the other student.</span>
+                            }
+                            else if (request.ReceiverCompleted)
+                            {
+                                <span>The other student confirmed completion. Your confirmation is required.</span>
+                            }
+                            else
+                            {
+                                <span>Once your exchange is finished, both students must confirm completion.</span>
+                            }
+                        </div>
+
+                        @if (!request.SenderCompleted)
+                        {
+                            <div class="request-actions">
+                                <form asp-controller="LearningRequests"
+                                      asp-action="ConfirmCompletion"
+                                      method="post"
+                                      onsubmit="return confirm('Have you completed this skill exchange?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden" name="id" value="@request.Id" />
+
+                                    <button type="submit" class="action-btn complete-btn">
+                                        Mark as Completed
+                                    </button>
+                                </form>
+                            </div>
+                        }
+                    }
+                 
+                    else if (request.Status == "Completed")
+                    {
+                        <div class="completion-info completed">
+                            Exchange completed successfully.
+                        </div>
+
+                        <div class="request-actions">
+                            @if (Model.FeedbackSubmittedRequestIds.Contains(request.Id))
+                            {
+                                <span class="status-badge status-completed">
+                                    Feedback Submitted
+                                </span>
+                            }
+                            else
+                            {
+                                <a asp-controller="Feedback"
+                                   asp-action="Create"
+                                   asp-route-requestId="@request.Id"
+                                   class="action-btn complete-btn">
+                                    Leave Feedback
+                                </a>
+                            }
+                        </div>
+                    }
+
+
+                    <div class="request-date">
+                        Sent on: @request.CreatedAt.ToString("dd MMM yyyy")
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-state">
+                <h5>No Sent Requests Yet</h5>
+                <p>Your sent exchange requests will appear here.</p>
+            </div>
+        }
+
+    </div>
+
+    <!-- RECEIVED REQUESTS -->
+    <div id="received" class="request-section">
+
+        @if (Model.ReceivedRequests.Any())
+        {
+            foreach (var request in Model.ReceivedRequests)
+            {
+                var statusClass = request.Status == "Accepted"
+                    ? "status-accepted"
+                    : request.Status == "Rejected"
+                        ? "status-rejected"
+                        : request.Status == "Completed"
+                            ? "status-completed"
+                            : "status-pending";
+
+                <div class="request-card">
+
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                        <div>
+                            <h5>@request.Skill?.Name</h5>
+
+                            <div class="request-info">
+                                From: @(request.Sender?.FullName ?? request.Sender?.Email ?? "Student")
+                            </div>
+
+                            @if (request.RequestType == "TwoSided")
+                            {
+                                <div class="request-info">
+                                    Offered in return: @request.OfferedSkillName
+                                </div>
+                            }
+
+                            <span class="request-type @(request.RequestType == "TwoSided" ? "two-sided-type" : "")">
+                                @(request.RequestType == "OneSided" ? "One-Sided Exchange" : "Two-Sided Exchange")
+                            </span>
+                        </div>
+
+                        <span class="status-badge @statusClass">
+                            @request.Status
+                        </span>
+                    </div>
+
+                    <div class="request-actions">
+
+                        <a asp-controller="Student"
+                           asp-action="ViewProfile"
+                           asp-route-id="@request.SenderId"
+                           asp-route-returnTo="requests"
+                           class="action-btn view-profile-btn">
+                            View Profile
+                        </a>
+
+                        @if (request.Status == "Pending")
+                        {
+                            <form asp-controller="LearningRequests"
+                                  asp-action="Accept"
+                                  method="post"
+                                  class="d-inline">
+
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@request.Id" />
+
+                                <button type="submit" class="action-btn accept-btn">
+                                    Accept
+                                </button>
+                            </form>
+
+                            <form asp-controller="LearningRequests"
+                                  asp-action="Reject"
+                                  method="post"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Are you sure you want to reject this request?');">
+
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@request.Id" />
+
+                                <button type="submit" class="action-btn reject-btn">
+                                    Reject
+                                </button>
+                            </form>
+                        }
+
+                    </div>
+
+                    @if (request.Status == "Accepted")
+                    {
+                        <div class="completion-info">
+                            @if (request.SenderCompleted && request.ReceiverCompleted)
+                            {
+                                <span>Both students confirmed completion.</span>
+                            }
+                            else if (request.ReceiverCompleted)
+                            {
+                                <span>You confirmed completion. Waiting for the other student.</span>
+                            }
+                            else if (request.SenderCompleted)
+                            {
+                                <span>The other student confirmed completion. Your confirmation is required.</span>
+                            }
+                            else
+                            {
+                                <span>Once your exchange is finished, both students must confirm completion.</span>
+                            }
+                        </div>
+
+                        @if (!request.ReceiverCompleted)
+                        {
+                            <div class="request-actions">
+                                <form asp-controller="LearningRequests"
+                                      asp-action="ConfirmCompletion"
+                                      method="post"
+                                      onsubmit="return confirm('Have you completed this skill exchange?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden" name="id" value="@request.Id" />
+
+                                    <button type="submit" class="action-btn complete-btn">
+                                        Mark as Completed
+                                    </button>
+                                </form>
+                            </div>
+                        }
+                    }
+                  
+                    else if (request.Status == "Completed")
+                    {
+                        <div class="completion-info completed">
+                            Exchange completed successfully.
+                        </div>
+
+                        <div class="request-actions">
+                            @if (Model.FeedbackSubmittedRequestIds.Contains(request.Id))
+                            {
+                                <span class="status-badge status-completed">
+                                    Feedback Submitted
+                                </span>
+                            }
+                            else
+                            {
+                                <a asp-controller="Feedback"
+                                   asp-action="Create"
+                                   asp-route-requestId="@request.Id"
+                                   class="action-btn complete-btn">
+                                    Leave Feedback
+                                </a>
+                            }
+                        </div>
+                    }
+
+
+                    <div class="request-date">
+                        Received on: @request.CreatedAt.ToString("dd MMM yyyy")
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-state">
+                <h5>No Received Requests Yet</h5>
+                <p>Requests sent by other students will appear here.</p>
+            </div>
+        }
+
+    </div>
+
+</div>
+
+<script>
+    function showSentRequests() {
+        var sentSection = document.getElementById('sent');
+        var receivedSection = document.getElementById('received');
+        var sentTab = document.getElementById('sentTab');
+        var receivedTab = document.getElementById('receivedTab');
+
+        if (sentSection && receivedSection && sentTab && receivedTab) {
+            sentSection.classList.add('active');
+            receivedSection.classList.remove('active');
+            sentTab.classList.add('active');
+            receivedTab.classList.remove('active');
+        }
+    }
+
+    function showReceivedRequests() {
+        var sentSection = document.getElementById('sent');
+        var receivedSection = document.getElementById('received');
+        var sentTab = document.getElementById('sentTab');
+        var receivedTab = document.getElementById('receivedTab');
+
+        if (sentSection && receivedSection && sentTab && receivedTab) {
+            receivedSection.classList.add('active');
+            sentSection.classList.remove('active');
+            receivedTab.classList.add('active');
+            sentTab.classList.remove('active');
+        }
+    }
+</script>

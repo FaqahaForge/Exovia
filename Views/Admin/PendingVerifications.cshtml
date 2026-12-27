@@ -1,0 +1,288 @@
+﻿@model IEnumerable<Exovia.Models.Verification>
+
+@{
+    ViewData["Title"] = "Pending Verifications";
+}
+
+<style>
+    .verification-page {
+        background: #f8f7fc;
+        min-height: 80vh;
+        padding: 35px 20px;
+        border-radius: 22px;
+    }
+
+    .verification-header {
+        background: linear-gradient(120deg, #7651b5, #9676c9, #b09ada);
+        padding: 30px;
+        border-radius: 20px;
+        color: white;
+        margin-bottom: 30px;
+    }
+
+        .verification-header h2 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .verification-header p {
+            margin: 0;
+            opacity: .95;
+        }
+
+    .verification-card {
+        background: white;
+        border: 1px solid #eee9f7;
+        border-radius: 17px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 18px rgba(70, 50, 110, .05);
+    }
+
+        .verification-card h5 {
+            color: #38265f;
+            font-weight: 700;
+        }
+
+    .detail-label {
+        color: #898296;
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+
+    .detail-value {
+        color: #403653;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+
+    .pending-badge {
+        background: #fff0d5;
+        color: #98651b;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .review-box {
+        background: #faf9fd;
+        border: 1px solid #eee9f7;
+        border-radius: 14px;
+        padding: 20px;
+        margin-top: 22px;
+    }
+
+    .remarks-input {
+        border: 1px solid #ded7eb;
+        border-radius: 10px;
+        padding: 12px;
+        width: 100%;
+        resize: vertical;
+    }
+
+        .remarks-input:focus {
+            outline: none;
+            border-color: #7651b5;
+            box-shadow: 0 0 0 3px rgba(118, 81, 181, .10);
+        }
+
+    .approve-btn {
+        background: #27845e;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 10px 20px;
+        font-weight: 600;
+    }
+
+        .approve-btn:hover {
+            background: #206d4e;
+            color: white;
+        }
+
+    .reject-btn {
+        background: #fff;
+        color: #c04454;
+        border: 1px solid #c04454;
+        border-radius: 9px;
+        padding: 10px 20px;
+        font-weight: 600;
+    }
+
+        .reject-btn:hover {
+            background: #c04454;
+            color: white;
+        }
+
+    .empty-state {
+        background: white;
+        border-radius: 18px;
+        padding: 55px 20px;
+        text-align: center;
+        border: 1px solid #eee9f7;
+    }
+
+        .empty-state h5 {
+            color: #38265f;
+            font-weight: 700;
+        }
+
+        .empty-state p {
+            color: #777184;
+            margin: 0;
+        }
+</style>
+
+<div class="verification-page">
+
+    <div class="verification-header">
+        <h2>Skill Verification Requests</h2>
+        <p>Review student skill verification submissions and their documents.</p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var verification in Model)
+        {
+            <div class="verification-card">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <h5 class="mb-0">
+                        @(verification.Skill?.Name ?? "Unknown Skill")
+                    </h5>
+
+                    <span class="pending-badge">Pending Review</span>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <div class="detail-label">Student Name</div>
+                        <div class="detail-value">
+                            @(verification.User?.FullName ?? "Not available")
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="detail-label">Student Email</div>
+                        <div class="detail-value">
+                            @(verification.User?.Email ?? "Not available")
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="detail-label">Skill Category</div>
+                        <div class="detail-value">
+                            @(verification.Skill?.Category?.Name ?? "Not available")
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="detail-label">Submission Date</div>
+                        <div class="detail-value">
+                            @(verification.SubmittedAt?.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt") ?? "Not available")
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="d-flex flex-wrap gap-3 mt-2">
+
+                    <a asp-controller="Admin"
+                       asp-action="ViewVideo"
+                       asp-route-id="@verification.Id"
+                       target="_blank"
+                       class="btn btn-outline-primary">
+                        View Introduction Video
+                    </a>
+
+                    <a asp-controller="Admin"
+                       asp-action="ViewStudentId"
+                       asp-route-id="@verification.Id"
+                       target="_blank"
+                       class="btn btn-outline-secondary">
+                        View Student ID
+                    </a>
+
+                </div>
+
+                <div class="review-box">
+
+                    <h6 class="fw-bold mb-3">Review Decision</h6>
+
+                    <div class="d-flex flex-wrap gap-3 mb-3">
+
+                        <form asp-controller="Admin"
+                              asp-action="Approve"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@verification.Id" />
+
+                            <button type="submit"
+                                    class="approve-btn"
+                                    onclick="return confirm('Are you sure you want to approve this skill?');">
+                                Approve Skill
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <form asp-controller="Admin"
+                          asp-action="Reject"
+                          method="post">
+
+                        <input type="hidden"
+                               name="id"
+                               value="@verification.Id" />
+
+                        <label class="form-label fw-semibold">
+                            Rejection Reason
+                        </label>
+
+                        <textarea name="remarks"
+                                  class="remarks-input"
+                                  rows="3"
+                                  maxlength="1000"
+                                  required
+                                  placeholder="Explain why this verification is being rejected..."></textarea>
+
+                        <button type="submit"
+                                class="reject-btn mt-3"
+                                onclick="return confirm('Are you sure you want to reject this skill?');">
+                            Reject Skill
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="empty-state">
+            <h5>No Pending Verifications</h5>
+            <p>There are currently no student submissions waiting for review.</p>
+        </div>
+    }
+
+</div>

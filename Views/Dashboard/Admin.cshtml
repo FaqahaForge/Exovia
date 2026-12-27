@@ -1,0 +1,531 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="admin-dashboard">
+
+    <!-- Welcome Banner -->
+    <section class="admin-welcome">
+        <div>
+            <span class="welcome-label">EXOVIA ADMIN PANEL</span>
+            <h1>Welcome, Admin!</h1>
+            <p>Manage students, monitor skill exchanges and keep the Exovia community safe.</p>
+        </div>
+    
+    </section>
+
+
+    <!-- Platform Overview -->
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Platform Overview</h2>
+                <p>Current activity across Exovia</p>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card purple">
+                <div class="stat-icon">ST</div>
+                <span>Total Students</span>
+                <h3>@ViewBag.TotalStudents</h3>
+            </div>
+
+            <div class="stat-card blue">
+                <div class="stat-icon">SK</div>
+                <span>Total Skills</span>
+                <h3>@ViewBag.TotalSkills</h3>
+            </div>
+
+            <div class="stat-card peach">
+                <div class="stat-icon">LR</div>
+                <span>Learning Requests</span>
+                <h3>@ViewBag.TotalLearningRequests</h3>
+            </div>
+
+            <div class="stat-card mint">
+                <div class="stat-icon">MS</div>
+                <span>Total Messages</span>
+                <h3>@ViewBag.TotalMessages</h3>
+            </div>
+
+            <div class="stat-card pink">
+                <div class="stat-icon">RP</div>
+                <span>Pending Reports</span>
+                <h3>@ViewBag.PendingReports</h3>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Verification Overview -->
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Verification Overview</h2>
+                <p>Monitor student skill verification requests</p>
+            </div>
+            <a asp-controller="Admin"
+               asp-action="PendingVerifications"
+               class="view-all-link">
+                View Pending Requests →
+            </a>
+        </div>
+
+        <div class="stats-grid verification-grid">
+
+            <div class="stat-card neutral">
+                <div class="stat-icon">TV</div>
+                <span>Total Submitted</span>
+                <h3>@ViewBag.TotalVerifications</h3>
+            </div>
+
+            <div class="stat-card peach">
+                <div class="stat-icon">PN</div>
+                <span>Pending</span>
+                <h3>@ViewBag.PendingVerifications</h3>
+            </div>
+
+            <div class="stat-card mint">
+                <div class="stat-icon">AP</div>
+                <span>Approved</span>
+                <h3>@ViewBag.ApprovedVerifications</h3>
+            </div>
+
+            <div class="stat-card pink">
+                <div class="stat-icon">RJ</div>
+                <span>Rejected</span>
+                <h3>@ViewBag.RejectedVerifications</h3>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Management Modules -->
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Platform Management</h2>
+                <p>Manage different areas of the platform</p>
+            </div>
+        </div>
+
+        <div class="management-grid">
+
+           
+
+            <div class="management-card">
+                <div class="module-icon blue-icon">SV</div>
+
+                <h3>Skill Verification</h3>
+
+                <p>Review student skill verification requests and track their history.</p>
+
+                <div class="verification-links">
+                    <a asp-controller="Admin"
+                       asp-action="PendingVerifications">
+                        Pending Requests →
+                    </a>
+
+                    <a asp-controller="Admin"
+                       asp-action="VerificationHistory">
+                        Verification History →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="management-card">
+                <div class="module-icon peach-icon">SC</div>
+                <h3>Skill Categories</h3>
+                <p>Create and manage categories for student skills.</p>
+
+               
+                <a asp-controller="SkillCategories"
+                   asp-action="Index"
+                   class="card-link"
+                   style="font-weight: 700;">
+                    Manage Categories <span style="margin-left: 5px;">→</span>
+                </a>
+
+            </div>
+
+
+         
+            <div class="management-card">
+                <div class="module-icon pink-icon">RC</div>
+                <h3>Reports & Chat Control</h3>
+                <p>Review reported messages, student complaints and manage chat-related issues.</p>
+
+                <a asp-controller="Admin"
+                   asp-action="Reports"
+                   class="card-link"
+                   style="font-weight: 700;">
+                    Manage Reports & Chats <span style="margin-left: 5px;">→</span>
+                </a>
+            </div>
+
+
+            <div class="management-card">
+                <div class="module-icon mint-icon">LR</div>
+                <h3>Learning Requests</h3>
+                <p>Monitor exchange requests and their progress.</p>
+
+                <a asp-controller="Admin"
+                   asp-action="LearningRequests"
+                   class="card-link"
+                   style="font-weight: 700;">
+                    Manage Requests <span style="margin-left: 5px;">→</span>
+                </a>
+            </div>
+
+          
+        </div>
+    </section>
+
+</div>
+
+
+<style>
+
+    .admin-dashboard {
+        background: #f8f7fc;
+        padding: 30px;
+        min-height: 80vh;
+        border-radius: 20px;
+        color: #302746;
+    }
+
+    /* Welcome Banner */
+
+    .admin-welcome {
+        background: linear-gradient(120deg, #7651b5, #9676c9, #b09ada);
+        color: white;
+        padding: 38px;
+        border-radius: 20px;
+        margin-bottom: 38px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 10px 25px rgba(93, 62, 145, 0.15);
+    }
+
+    .welcome-label {
+        font-size: 12px;
+        letter-spacing: 2px;
+        font-weight: 700;
+        opacity: 0.85;
+    }
+
+    .admin-welcome h1 {
+        font-size: 32px;
+        font-weight: 700;
+        margin: 12px 0;
+    }
+
+    .admin-welcome p {
+        margin: 0;
+        font-size: 15px;
+        color: #ffffff;
+        opacity: 1;
+        font-weight: 400;
+        line-height: 1.7;
+        max-width: 550px;
+    }
+
+    .welcome-icon {
+        width: 85px;
+        height: 85px;
+        border: 2px solid rgba(255,255,255,0.55);
+        border-radius: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+        font-weight: 700;
+        background: rgba(255,255,255,0.13);
+    }
+
+    /* Sections */
+
+    .dashboard-section {
+        margin-bottom: 40px;
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+        .section-heading h2 {
+            font-size: 21px;
+            font-weight: 700;
+            margin: 0 0 6px;
+            color: #35264e;
+        }
+
+        .section-heading p {
+            color: #898197;
+            font-size: 13px;
+            margin: 0;
+        }
+
+    .view-all-link {
+        color: #7651b5;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+        .view-all-link:hover {
+            color: #56358f;
+        }
+
+    /* Statistics */
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 18px;
+    }
+
+    .stat-card {
+        padding: 22px;
+        border-radius: 16px;
+        border: 1px solid rgba(100, 75, 140, 0.08);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .stat-card:hover,
+        .management-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(70, 50, 110, 0.09);
+        }
+
+        .stat-card span {
+            display: block;
+            color: #716b7e;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 16px;
+        }
+
+        .stat-card h3 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #35264e;
+            margin: 5px 0 0;
+        }
+
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .purple {
+        background: #eee7fa;
+    }
+
+    .blue {
+        background: #e1edff;
+    }
+
+    .peach {
+        background: #fce9df;
+    }
+
+    .mint {
+        background: #dff3e9;
+    }
+
+    .pink {
+        background: #f5e5f2;
+    }
+
+    .neutral {
+        background: #eceaf1;
+    }
+
+    .purple .stat-icon {
+        background: #d8c9f0;
+        color: #65439f;
+    }
+
+    .blue .stat-icon {
+        background: #c6dcfa;
+        color: #416caa;
+    }
+
+    .peach .stat-icon {
+        background: #f6d5c4;
+        color: #a45e3c;
+    }
+
+    .mint .stat-icon {
+        background: #c5e9d9;
+        color: #347b5d;
+    }
+
+    .pink .stat-icon {
+        background: #ebd1e7;
+        color: #96518c;
+    }
+
+    .neutral .stat-icon {
+        background: #d9d5e2;
+        color: #635a75;
+    }
+
+    /* Management Cards */
+
+    .management-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .management-card {
+        background: white;
+        padding: 25px;
+        border-radius: 17px;
+        border: 1px solid #eee9f5;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .module-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 800;
+        margin-bottom: 18px;
+    }
+
+    .purple-icon {
+        background: #eee7fa;
+        color: #65439f;
+    }
+
+    .blue-icon {
+        background: #e1edff;
+        color: #416caa;
+    }
+
+    .peach-icon {
+        background: #fce9df;
+        color: #a45e3c;
+    }
+
+    .pink-icon {
+        background: #f5e5f2;
+        color: #96518c;
+    }
+
+    .mint-icon {
+        background: #dff3e9;
+        color: #347b5d;
+    }
+
+    .lavender-icon {
+        background: #e8e0f7;
+        color: #7651b5;
+    }
+
+    .management-card h3 {
+        font-size: 17px;
+        font-weight: 700;
+        color: #35264e;
+        margin-bottom: 9px;
+    }
+
+    .management-card p {
+        font-size: 13px;
+        color: #817b8d;
+        line-height: 1.7;
+        min-height: 44px;
+        margin-bottom: 18px;
+    }
+
+    .module-link {
+        color: #7651b5;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+        .module-link:hover {
+            color: #56358f;
+        }
+
+    .coming-soon {
+        display: inline-block;
+        background: #f1eef6;
+        color: #81748f;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    /* Responsive */
+
+    @@media (max-width: 600px) {
+
+        .admin-dashboard {
+            padding: 16px;
+        }
+
+        .admin-welcome {
+            padding: 25px;
+        }
+         
+            .admin-welcome h1 {
+                font-size: 25px;
+            }
+
+        .welcome-icon {
+            display: none;
+        }
+
+        .section-heading {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+
+    .verification-links {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 15px;
+    }
+
+        .verification-links a {
+            color: #7651b5;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+            .verification-links a:hover {
+                color: #56358f;
+                text-decoration: underline;
+            }
+</style>

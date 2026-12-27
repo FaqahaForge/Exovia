@@ -1,0 +1,331 @@
+﻿@model IEnumerable<Exovia.Models.LearningRequest>
+
+@{
+    ViewData["Title"] = "Learning Requests Monitoring";
+
+    var total = Model?.Count() ?? 0;
+    var pending = Model?.Count(r => r.Status == "Pending") ?? 0;
+    var accepted = Model?.Count(r => r.Status == "Accepted") ?? 0;
+    var completed = Model?.Count(r => r.Status == "Completed") ?? 0;
+    var rejected = Model?.Count(r => r.Status == "Rejected") ?? 0;
+}
+
+<style>
+    .requests-page {
+        padding: 25px;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+        .page-header h2 {
+            color: #49336f;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .page-header p {
+            color: #777;
+            margin: 6px 0 0;
+        }
+
+    .back-btn {
+        background: #f1ebfa;
+        color: #6845a2;
+        padding: 11px 16px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .back-btn:hover {
+            background: #e8def6;
+            color: #49336f;
+        }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid #eee7f7;
+        border-radius: 13px;
+        padding: 18px;
+        box-shadow: 0 3px 12px rgba(70, 45, 110, .04);
+    }
+
+        .stat-card p {
+            color: #777;
+            font-size: 13px;
+            margin: 0 0 8px;
+        }
+
+        .stat-card h3 {
+            color: #49336f;
+            font-size: 25px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+    .request-card {
+        background: white;
+        border: 1px solid #eee7f7;
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 3px 12px rgba(70, 45, 110, .04);
+    }
+
+    .request-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 17px;
+    }
+
+        .request-top h5 {
+            color: #49336f;
+            font-weight: 700;
+            margin: 0;
+        }
+
+    .request-details {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px 25px;
+    }
+
+    .detail-label {
+        color: #888;
+        font-size: 12px;
+        margin-bottom: 4px;
+    }
+
+    .detail-value {
+        color: #49336f;
+        font-weight: 600;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .pending {
+        background: #fff4dc;
+        color: #9a6a13;
+    }
+
+    .accepted {
+        background: #e5f2ff;
+        color: #326b9d;
+    }
+
+    .completed {
+        background: #e3f6eb;
+        color: #28794b;
+    }
+
+    .rejected {
+        background: #fff0f0;
+        color: #bd4444;
+    }
+
+    .other-status {
+        background: #eee8fa;
+        color: #6845a2;
+    }
+
+    .empty-state {
+        background: #fbf9ff;
+        border: 1px dashed #d8c8ed;
+        border-radius: 14px;
+        padding: 45px 20px;
+        text-align: center;
+        color: #777;
+    }
+
+    .completion-info {
+        margin-top: 15px;
+        padding-top: 13px;
+        border-top: 1px solid #f0ebf6;
+        color: #777;
+        font-size: 13px;
+    }
+
+    @@media (max-width: 900px) {
+        .stats-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .request-details {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="requests-page">
+
+    <div class="page-header">
+        <div>
+            <h2>Learning Requests Monitoring</h2>
+            <p>Monitor all exchange requests and their current progress.</p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Dashboard"
+           class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Requests</p>
+            <h3>@total</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending</p>
+            <h3>@pending</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Accepted</p>
+            <h3>@accepted</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed</p>
+            <h3>@completed</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Rejected</p>
+            <h3>@rejected</h3>
+        </div>
+
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var request in Model)
+        {
+            var statusClass = request.Status switch
+            {
+                "Pending" => "pending",
+                "Accepted" => "accepted",
+                "Completed" => "completed",
+                "Rejected" => "rejected",
+                _ => "other-status"
+            };
+
+            <div class="request-card">
+
+                <div class="request-top">
+                    <h5>Exchange Request #@request.Id</h5>
+
+                    <span class="status-badge @statusClass">
+                        @request.Status
+                    </span>
+                </div>
+
+                <div class="request-details">
+
+                    <div>
+                        <div class="detail-label">Sender</div>
+                        <div class="detail-value">
+                            @(request.Sender?.FullName ?? "Unknown")
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">Receiver</div>
+                        <div class="detail-value">
+                            @(request.Receiver?.FullName ?? "Unknown")
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">Requested Skill</div>
+                        <div class="detail-value">
+                            @(request.Skill?.Name ?? "Unavailable")
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">Request Type</div>
+                        <div class="detail-value">
+                            @(request.RequestType == "OneSided"
+                                ? "One-Sided Exchange"
+                                : "Two-Sided Exchange")
+                        </div>
+                    </div>
+
+                    @if (request.RequestType == "TwoSided")
+                    {
+                        <div>
+                            <div class="detail-label">Skill Offered in Return</div>
+                            <div class="detail-value">
+                                @(request.OfferedSkillName ?? "Not specified")
+                            </div>
+                        </div>
+                    }
+
+                    <div>
+                        <div class="detail-label">Request Date</div>
+                        <div class="detail-value">
+                            @request.CreatedAt.ToString("dd MMM yyyy, hh:mm tt")
+                        </div>
+                    </div>
+
+                </div>
+
+                @if (request.Status == "Accepted" ||
+                     request.Status == "Completed")
+                {
+                    <div class="completion-info">
+                        Sender Completion:
+                        <strong>@(request.SenderCompleted ? "Confirmed" : "Pending")</strong>
+                        &nbsp; | &nbsp;
+                        Receiver Completion:
+                        <strong>@(request.ReceiverCompleted ? "Confirmed" : "Pending")</strong>
+                    </div>
+                }
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="empty-state">
+            <h5>No Exchange Requests Yet</h5>
+            <p>Exchange requests will appear here when students send them.</p>
+        </div>
+    }
+
+</div>

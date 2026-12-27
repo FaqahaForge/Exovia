@@ -1,0 +1,614 @@
+﻿@model Exovia.ViewModels.StudentDetailsViewModel
+
+@{
+    ViewData["Title"] = "Student Profile";
+}
+
+<style>
+    body {
+        background: #fbf9ff;
+    }
+
+    .profile-page {
+        max-width: 1050px;
+        margin: 35px auto;
+        padding: 20px;
+    }
+
+    /* Profile Header */
+    .profile-header {
+        background: linear-gradient(120deg, #dceeff, #eae2fa);
+        color: #35415c;
+        border: 1px solid #d9e3f4;
+        border-radius: 22px;
+        padding: 35px;
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 6px 18px rgba(90, 85, 150, 0.09);
+    }
+
+    .profile-photo {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid white;
+        background: #eee;
+        box-shadow: 0 3px 12px rgba(70, 80, 120, 0.12);
+    }
+
+    .profile-placeholder {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #7651b5, #9b83d0);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+        font-weight: 700;
+        border: 4px solid white;
+    }
+
+    .profile-header h2 {
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #35415c;
+    }
+
+    .profile-header p {
+        color: #64718b;
+        margin-bottom: 8px;
+    }
+
+    .profile-header span {
+        display: inline-block;
+        background: #ffffffb8;
+        color: #7651b5;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    /* Profile Sections */
+    .profile-section {
+        background: #f8f6fd;
+        border: 1px solid #e8e0f5;
+        border-radius: 18px;
+        padding: 25px;
+        margin-bottom: 22px;
+        box-shadow: 0 5px 18px rgba(90, 75, 130, 0.06);
+    }
+
+        .profile-section h4 {
+            color: #62478f;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+    .info-item {
+        margin-bottom: 15px;
+        color: #626d80;
+        line-height: 1.7;
+    }
+
+        .info-item strong {
+            color: #38445d;
+        }
+
+    /* Skill Cards */
+    .skill-card {
+        background: #e7f1ff;
+        border: 1px solid #d3e4fa;
+        border-radius: 14px;
+        padding: 18px;
+        margin-bottom: 14px;
+        transition: 0.2s ease;
+    }
+
+        .skill-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(80, 110, 160, 0.10);
+        }
+
+        .skill-card h6 {
+            color: #45669a;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .skill-card p {
+            color: #65738a;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+    /* Category Badge */
+    .category-label {
+        display: inline-block;
+        background: #d8e7fb;
+        color: #45669a;
+        padding: 6px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    /* Wanted Skills */
+    .wanted-skills {
+        background: #f3faf6;
+        border-color: #dcefe4;
+    }
+
+        .wanted-skills h4 {
+            color: #39745c;
+        }
+
+        .wanted-skills .skill-card {
+            background: #e2f3e9;
+            border-color: #cce9d8;
+        }
+
+            .wanted-skills .skill-card h6 {
+                color: #39745c;
+            }
+
+        .wanted-skills .category-label {
+            background: #cce9d8;
+            color: #39745c;
+        }
+
+    /* Exchange Buttons */
+    .exchange-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+        .exchange-actions form {
+            margin: 0;
+        }
+
+    .exchange-btn {
+        border: none;
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .one-sided-btn {
+        background: #7651b5;
+        color: white;
+    }
+
+    .two-sided-btn {
+        background: #dceeff;
+        color: #45669a;
+        border: 1px solid #c6dcf5;
+    }
+
+    .exchange-btn:hover {
+        transform: translateY(-2px);
+        opacity: 0.9;
+    }
+
+    /* Back Button */
+    .back-btn {
+        display: inline-block;
+        color: #7651b5;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 18px;
+        transition: 0.2s ease;
+    }
+
+        .back-btn:hover {
+            color: #50317f;
+            transform: translateX(-3px);
+        }
+
+    /* Empty State */
+    .empty-message {
+        color: #788397;
+        background: #f0edf7;
+        border: 1px dashed #d9ccec;
+        padding: 18px;
+        border-radius: 12px;
+    }
+    
+    /* Student Feedback and Reviews */
+    .feedback-summary {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        background: #eee7f9;
+        border: 1px solid #ded3ef;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .feedback-average {
+        font-size: 32px;
+        font-weight: 750;
+        color: #6845a2;
+    }
+
+    .feedback-stars {
+        color: #d99b35;
+        font-size: 19px;
+        letter-spacing: 2px;
+    }
+
+    .feedback-count {
+        color: #81758f;
+        font-size: 13px;
+    }
+
+    .feedback-card {
+        background: #fff;
+        border: 1px solid #e5dcf1;
+        border-radius: 14px;
+        padding: 18px;
+        margin-bottom: 13px;
+    }
+
+        .feedback-card h6 {
+            color: #443263;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .feedback-card p {
+            color: #657086;
+            margin: 10px 0 5px;
+            line-height: 1.6;
+        }
+
+    .feedback-date {
+        color: #968ba5;
+        font-size: 12px;
+    }
+
+    /* Responsive */
+    @@media (max-width: 600px) {
+        .profile-page {
+            padding: 12px;
+        }
+
+        .profile-header {
+            flex-direction: column;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .profile-section {
+            padding: 20px;
+        }
+
+        .exchange-actions {
+            flex-direction: column;
+        }
+
+            .exchange-actions form,
+            .exchange-btn {
+                width: 100%;
+            }
+    }
+</style>
+
+<div class="profile-page">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+    @if (ViewBag.ReturnTo == "requests")
+    {
+        <a asp-controller="LearningRequests"
+           asp-action="Index"
+           class="back-link">
+            ← Back to Exchange Requests
+        </a>
+    }
+    else
+    {
+        <a asp-controller="Student"
+           asp-action="Explore"
+           class="back-link">
+            ← Back to Explore Students
+        </a>
+    }
+
+    <!-- Profile Header -->
+    <div class="profile-header">
+
+        @if (!string.IsNullOrEmpty(Model.Student.ProfilePicture))
+        {
+            <img src="@Model.Student.ProfilePicture"
+                 class="profile-photo"
+                 alt="Student Profile" />
+        }
+        else
+        {
+            <div class="profile-placeholder">
+                @(string.IsNullOrEmpty(Model.Student.FullName)
+                    ? "S"
+                    : Model.Student.FullName.Substring(0, 1).ToUpper())
+            </div>
+        }
+
+        <div>
+            <h2>@Model.Student.FullName</h2>
+            <p>@Model.Student.Institution</p>
+            <span>Exovia Student</span>
+        </div>
+
+    </div>
+
+    <!-- About Student -->
+    <div class="profile-section">
+
+        <h4>About Student</h4>
+
+        <div class="info-item">
+            <strong>Department:</strong>
+            @(Model.Profile?.Department ?? "Not provided")
+        </div>
+
+        <div class="info-item">
+            <strong>Semester:</strong>
+            @(Model.Profile?.Semester?.ToString() ?? "Not provided")
+        </div>
+
+        <div class="info-item">
+            <strong>Introduction:</strong>
+            <p>
+                @(string.IsNullOrWhiteSpace(Model.Profile?.Introduction)
+                    ? "No introduction added yet."
+                    : Model.Profile.Introduction)
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Offered Skills -->
+    <div class="profile-section">
+
+        <h4>Skills I Can Teach</h4>
+
+        @{
+            var offeredSkills = Model.Skills
+                .Where(s => s.SkillType == "Offered")
+                .ToList();
+        }
+
+        @if (offeredSkills.Any())
+        {
+            foreach (var skill in offeredSkills)
+            {
+                <div class="skill-card">
+
+                    <h6>@skill.Name</h6>
+
+                    <p>
+                        @(skill.Description ?? "No description provided.")
+                    </p>
+
+                    <span class="category-label">
+                        @(skill.Category?.Name ?? "Uncategorized")
+                    </span>
+
+                    <!-- Exchange Request Buttons -->
+                    <div class="exchange-actions">
+
+                        <!-- One-Sided Exchange -->
+                        <form asp-controller="LearningRequests"
+                              asp-action="Send"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="skillId"
+                                   value="@skill.Id" />
+
+                            <input type="hidden"
+                                   name="requestType"
+                                   value="OneSided" />
+
+                            <button type="submit"
+                                    class="exchange-btn one-sided-btn">
+                                One-Sided Exchange
+                            </button>
+
+                        </form>
+
+                        <!-- Two-Sided Exchange -->
+                        @if (Model.MyVerifiedOfferedSkills.Any())
+                        {
+                            <form asp-controller="LearningRequests"
+                                  asp-action="Send"
+                                  method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="skillId"
+                                       value="@skill.Id" />
+
+                                <input type="hidden"
+                                       name="requestType"
+                                       value="TwoSided" />
+
+                                <button type="submit"
+                                        class="exchange-btn two-sided-btn">
+                                    Two-Sided Exchange
+                                </button>
+
+                            </form>
+                        }
+
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-message">
+                This student has not added any verified offered skills.
+            </div>
+        }
+
+    </div>
+
+    <!-- Wanted Skills -->
+    <div class="profile-section wanted-skills">
+
+        <h4>Skills I Want to Learn</h4>
+
+        @{
+            var wantedSkills = Model.Skills
+                .Where(s => s.SkillType == "Wanted")
+                .ToList();
+        }
+
+        @if (wantedSkills.Any())
+        {
+            foreach (var skill in wantedSkills)
+            {
+                <div class="skill-card">
+
+                    <h6>@skill.Name</h6>
+
+                    <p>
+                        @(skill.Description ?? "No description provided.")
+                    </p>
+
+                    <span class="category-label">
+                        @(skill.Category?.Name ?? "Uncategorized")
+                    </span>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-message">
+                This student has not added any wanted skills.
+            </div>
+        }
+
+    </div>
+    
+    <!-- Student Feedback and Reviews -->
+    <div class="profile-section">
+
+        <h4>Student Ratings & Reviews</h4>
+
+        @if (Model.TotalReviews > 0)
+        {
+            <div class="feedback-summary">
+                <div>
+                    <div class="feedback-average">
+                        @Model.AverageRating.ToString("0.0") / 5
+                    </div>
+
+                    <div class="feedback-stars">
+                        @{
+                            var roundedRating = (int)Math.Round(Model.AverageRating);
+                        }
+
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            if (i <= roundedRating)
+                            {
+                                <span>★</span>
+                            }
+                            else
+                            {
+                                <span style="color:#d9d2e5;">★</span>
+                            }
+                        }
+                    </div>
+
+                    <div class="feedback-count">
+                        Based on @Model.TotalReviews reviews
+                    </div>
+                </div>
+            </div>
+
+            @foreach (var feedback in Model.Feedbacks)
+            {
+                <div class="feedback-card">
+
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+
+                        <div>
+                            <h6>
+                                @(feedback.Reviewer?.FullName
+                                    ?? feedback.Reviewer?.Email
+                                    ?? "Exovia Student")
+                            </h6>
+
+                            <div class="feedback-stars">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (i <= feedback.Rating)
+                                    {
+                                        <span>★</span>
+                                    }
+                                    else
+                                    {
+                                        <span style="color:#d9d2e5;">★</span>
+                                    }
+                                }
+                            </div>
+                        </div>
+
+                        <span class="feedback-date">
+                            @feedback.CreatedAt.ToString("dd MMM yyyy")
+                        </span>
+
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(feedback.Review))
+                    {
+                        <p>@feedback.Review</p>
+                    }
+                    else
+                    {
+                        <p>No written comment provided.</p>
+                    }
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-message">
+                This student has not received any feedback yet.
+            </div>
+        }
+
+    </div>
+
+</div>

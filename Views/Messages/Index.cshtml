@@ -1,0 +1,169 @@
+﻿@model IEnumerable<Exovia.Models.LearningRequest>
+
+@{
+    ViewData["Title"] = "Messages";
+    var unreadCounts = ViewBag.UnreadCounts as Dictionary<int, int>
+                       ?? new Dictionary<int, int>();
+}
+
+<style>
+    .messages-page {
+        max-width: 1050px;
+        margin: 35px auto;
+        color: #342b48;
+    }
+
+    .messages-header {
+        background: linear-gradient(120deg, #d8d0f0, #ded5f2, #e9def7);
+        padding: 32px;
+        border-radius: 22px;
+        margin-bottom: 25px;
+    }
+
+        .messages-header h2 {
+            color: #443263;
+            font-weight: 750;
+            margin-bottom: 8px;
+        }
+
+        .messages-header p {
+            color: #665879;
+            margin: 0;
+        }
+
+    .chat-card {
+        background: white;
+        border: 1px solid #e5dcf1;
+        border-radius: 18px;
+        padding: 22px;
+        margin-bottom: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0 5px 18px rgba(80, 55, 120, .05);
+    }
+
+        .chat-card h4 {
+            color: #49366b;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .chat-card p {
+            color: #766b86;
+            margin: 4px 0;
+        }
+
+    .unread-badge {
+        display: inline-block;
+        background: #7651b5;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 9px;
+    }
+
+    .chat-btn {
+        background: linear-gradient(120deg, #6845a2, #9676c9);
+        color: white;
+        text-decoration: none;
+        padding: 11px 22px;
+        border-radius: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+        .chat-btn:hover {
+            color: white;
+            opacity: .9;
+        }
+
+    .empty-state {
+        background: #f7f3fc;
+        border: 1px solid #e5dcf1;
+        border-radius: 18px;
+        padding: 45px 20px;
+        text-align: center;
+        color: #665879;
+    }
+
+    @@media (max-width: 600px) {
+        .chat-card {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+</style>
+
+<div class="messages-page">
+
+    <div class="messages-header">
+        <h2>Messages & Chat</h2>
+        <p>Connect with students and discuss your accepted skill exchanges.</p>
+    </div>
+
+    @if (Model.Any())
+    {
+        foreach (var request in Model)
+        {
+            var currentUserId = User.FindFirst(
+                System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+            var otherStudent = request.SenderId == currentUserId
+                ? request.Receiver
+                : request.Sender;
+
+            var unreadCount = unreadCounts.ContainsKey(request.Id)
+                ? unreadCounts[request.Id]
+                : 0;
+
+            <div class="chat-card">
+
+                <div>
+                    <h4>@(otherStudent?.FullName ?? "Student")</h4>
+
+                    <p>
+                        <strong>Skill:</strong>
+                        @(request.Skill?.Name ?? "Skill")
+                    </p>
+
+                    <p>
+                        <strong>Exchange Type:</strong>
+                        @request.RequestType
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong> Accepted
+                    </p>
+
+                    @if (unreadCount > 0)
+                    {
+                        <span class="unread-badge">
+                            @unreadCount New
+                            @(unreadCount == 1 ? "Message" : "Messages")
+                        </span>
+                    }
+                </div>
+
+                <a asp-controller="Messages"
+                   asp-action="Chat"
+                   asp-route-requestId="@request.Id"
+                   class="chat-btn">
+                    Open Chat
+                </a>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="empty-state">
+            <h4>No Active Chats Yet</h4>
+            <p>Chats will appear here after an exchange request is accepted.</p>
+        </div>
+    }
+
+</div>

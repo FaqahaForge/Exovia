@@ -1,0 +1,188 @@
+﻿@model Exovia.Models.Skill
+
+@{
+    ViewData["Title"] = "Skill Verification";
+}
+
+<style>
+    .verification-page {
+        min-height: 80vh;
+        padding: 45px 15px;
+        background: #f8f6fd;
+    }
+
+    .verification-card {
+        max-width: 720px;
+        margin: auto;
+        padding: 38px;
+        background: white;
+        border: 1px solid #eee8f7;
+        border-radius: 22px;
+        box-shadow: 0 12px 35px rgba(65, 45, 100, .07);
+    }
+
+    .verification-heading {
+        color: #382957;
+        font-size: 27px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .verification-description {
+        color: #777184;
+        margin-bottom: 28px;
+    }
+
+    .skill-info {
+        padding: 17px 20px;
+        margin-bottom: 28px;
+        border-radius: 14px;
+        background: linear-gradient(120deg, #f0eaff, #e9f2ff);
+    }
+
+        .skill-info small {
+            color: #75668d;
+        }
+
+        .skill-info h5 {
+            color: #51377f;
+            font-weight: 700;
+            margin: 5px 0 0;
+        }
+
+    .upload-label {
+        display: block;
+        color: #382957;
+        font-weight: 600;
+        margin-bottom: 9px;
+    }
+
+    .upload-help {
+        display: block;
+        color: #858091;
+        font-size: 13px;
+        margin-top: 7px;
+    }
+
+    .form-control {
+        border: 1px solid #e4deee;
+        border-radius: 11px;
+        padding: 12px;
+    }
+
+        .form-control:focus {
+            border-color: #8565bb;
+            box-shadow: 0 0 0 3px rgba(133, 101, 187, .12);
+        }
+
+    .upload-section {
+        margin-bottom: 25px;
+    }
+
+    .submit-btn {
+        background: linear-gradient(120deg, #6845a2, #9273c5);
+        color: white;
+        border: none;
+        border-radius: 11px;
+        padding: 12px 25px;
+        font-weight: 600;
+    }
+
+        .submit-btn:hover {
+            background: #56358f;
+            color: white;
+        }
+
+    .cancel-btn {
+        color: #7054a5;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 12px 18px;
+    }
+
+    .validation-message {
+        color: #dc3545;
+        font-size: 13px;
+    }
+</style>
+
+<div class="verification-page">
+    <div class="verification-card">
+
+        <h2 class="verification-heading">Verify Your Offered Skill</h2>
+
+        <p class="verification-description">
+            Submit your introduction video and student ID so the admin
+            can review and verify your skill.
+        </p>
+
+        <div class="skill-info">
+            <small>Skill submitted for verification</small>
+            <h5>@Model.Name</h5>
+        </div>
+
+        <form asp-controller="Verification"
+              asp-action="Submit"
+              asp-route-skillId="@Model.Id"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <div class="upload-section">
+                <label class="upload-label" for="introductionVideo">
+                    Introduction Video
+                </label>
+
+                <input type="file"
+                       id="introductionVideo"
+                       name="introductionVideo"
+                       class="form-control"
+                       accept=".mp4,.mov,.webm" />
+
+                <span class="upload-help">
+                    Upload a short video introducing yourself and explaining
+                    your offered skill. Maximum size: 100 MB.
+                </span>
+
+                <span class="validation-message">
+                    @Html.ValidationMessage("introductionVideo")
+                </span>
+            </div>
+
+            <div class="upload-section">
+                <label class="upload-label" for="studentIdImage">
+                    University Student ID
+                </label>
+
+                <input type="file"
+                       id="studentIdImage"
+                       name="studentIdImage"
+                       class="form-control"
+                       accept=".jpg,.jpeg,.png" />
+
+                <span class="upload-help">
+                    Upload a clear image of your university student ID.
+                    Maximum size: 5 MB.
+                </span>
+
+                <span class="validation-message">
+                    @Html.ValidationMessage("studentIdImage")
+                </span>
+            </div>
+
+            <div class="d-flex align-items-center flex-wrap gap-3 mt-4">
+                <button type="submit" class="submit-btn">
+                    Submit for Verification
+                </button>
+
+                <a asp-controller="Skills"
+                   asp-action="Index"
+                   class="cancel-btn">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>

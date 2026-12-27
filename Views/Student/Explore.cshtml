@@ -1,0 +1,274 @@
+﻿@model IEnumerable<Exovia.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Explore Students";
+}
+
+<style>
+    .explore-page {
+        min-height: 100vh;
+        padding: 45px 6%;
+        background: linear-gradient(135deg, #f8faff, #f2edfb, #eef5ff);
+    }
+
+    .explore-heading {
+        margin-bottom: 30px;
+    }
+
+        .explore-heading h1 {
+            color: #49366f;
+            font-size: 32px;
+            font-weight: 750;
+        }
+
+        .explore-heading p {
+            color: #77748a;
+            margin-top: 8px;
+        }
+
+    .search-box {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 22px;
+        max-width: 650px;
+    }
+
+        .search-box input {
+            flex: 1;
+            padding: 13px 16px;
+            border: 1px solid #dce3f0;
+            border-radius: 12px;
+            outline: none;
+            background: white;
+            color: #45415b;
+        }
+
+            .search-box input:focus {
+                border-color: #8d9ed1;
+                box-shadow: 0 0 0 3px rgba(141,158,209,.12);
+            }
+
+    .search-btn {
+        border: none;
+        border-radius: 12px;
+        padding: 0 24px;
+        color: white;
+        font-weight: 600;
+        background: linear-gradient(120deg, #647bb5, #8875bd);
+        cursor: pointer;
+    }
+
+    .clear-btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 0 16px;
+        border-radius: 12px;
+        border: 1px solid #dce3f0;
+        color: #66718c;
+        text-decoration: none;
+        background: white;
+        font-weight: 600;
+    }
+
+    .student-count {
+        color: #77748a;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .student-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 22px;
+    }
+
+    .student-card {
+        background: white;
+        border: 1px solid #e7eaf3;
+        border-radius: 20px;
+        padding: 27px 23px;
+        text-align: center;
+        box-shadow: 0 7px 24px rgba(65, 75, 115, .06);
+        transition: .25s;
+    }
+
+        .student-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px rgba(65, 75, 115, .12);
+            border-color: #d5dff2;
+        }
+
+    .student-avatar {
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 15px;
+        border: 4px solid #e9eefb;
+    }
+
+    .avatar-placeholder {
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        margin: 0 auto 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #dce9fa, #e9e0f8);
+        color: #647bb5;
+        font-size: 30px;
+        font-weight: 700;
+    }
+
+    .student-card h3 {
+        color: #49366f;
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .student-card p {
+        color: #817f91;
+        font-size: 14px;
+        margin-bottom: 19px;
+    }
+
+    .profile-btn {
+        display: inline-block;
+        padding: 10px 23px;
+        border-radius: 10px;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        background: linear-gradient(120deg, #647bb5, #8875bd);
+        transition: .2s;
+    }
+
+        .profile-btn:hover {
+            color: white;
+            opacity: .9;
+        }
+
+    .empty-state {
+        background: white;
+        border: 1px solid #e7eaf3;
+        border-radius: 18px;
+        padding: 40px 25px;
+        text-align: center;
+        color: #817f91;
+    }
+
+        .empty-state h3 {
+            color: #49366f;
+            margin-bottom: 10px;
+        }
+
+    @@media(max-width: 600px) {
+        .explore-page {
+            padding: 30px 5%;
+        }
+
+        .search-box {
+            flex-wrap: wrap;
+        }
+
+            .search-box input {
+                min-width: 100%;
+            }
+
+        .search-btn, .clear-btn {
+            min-height: 42px;
+        }
+    }
+</style>
+
+<div class="explore-page">
+
+    <div class="explore-heading">
+        <h1>Explore Students</h1>
+        <p>Discover students, explore their skills and find your next learning partner.</p>
+    </div>
+
+    <form asp-controller="Student"
+          asp-action="Explore"
+          method="get"
+          class="search-box">
+
+        <input type="text"
+               name="search"
+               value="@ViewBag.Search"
+               placeholder="Search by student name or institution..." />
+
+        <button type="submit" class="search-btn">
+            Search
+        </button>
+
+        <a asp-controller="Student"
+           asp-action="Explore"
+           class="clear-btn">
+            Clear
+        </a>
+
+    </form>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="student-count">
+            Showing @Model.Count() students
+        </div>
+
+        <div class="student-grid">
+
+            @foreach (var student in Model)
+            {
+                <div class="student-card">
+
+                    @if (!string.IsNullOrEmpty(student.ProfilePicture))
+                    {
+                        <img src="@student.ProfilePicture"
+                             class="student-avatar"
+                             alt="Student Profile" />
+                    }
+                    else
+                    {
+                        <div class="avatar-placeholder">
+                            @(string.IsNullOrWhiteSpace(student.FullName)
+                                ? "S"
+                                : student.FullName.Substring(0, 1).ToUpper())
+                        </div>
+                    }
+
+                    <h3>@student.FullName</h3>
+
+                    <p>
+                        @(string.IsNullOrWhiteSpace(student.Institution)
+                            ? "Institution not added"
+                            : student.Institution)
+                    </p>
+
+                    <a asp-controller="Student"
+                       asp-action="ViewProfile"
+                       asp-route-id="@student.Id"
+                       class="profile-btn">
+                        View Profile
+                    </a>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <h3>No students found</h3>
+            <p>
+                @(!string.IsNullOrWhiteSpace(ViewBag.Search as string)
+                    ? "Try another name or institution."
+                    : "No other student accounts are currently available.")
+            </p>
+        </div>
+    }
+
+</div>

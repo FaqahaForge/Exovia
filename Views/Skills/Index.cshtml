@@ -1,0 +1,554 @@
+﻿@model IEnumerable<Exovia.Models.Skill>
+
+@{
+    ViewData["Title"] = "My Skills";
+
+    var offeredSkills = Model.Where(s => s.SkillType == "Offered").ToList();
+    var wantedSkills = Model.Where(s => s.SkillType == "Wanted").ToList();
+}
+
+<style>
+    .skills-page {
+        min-height: 85vh;
+        padding: 45px 0 65px;
+        background: #f8f7ff;
+    }
+
+    .skills-header {
+        background: linear-gradient(135deg, #5141a8, #9275dc);
+        color: white;
+        padding: 38px;
+        border-radius: 22px;
+        margin-bottom: 40px;
+        box-shadow: 0 12px 28px rgba(81, 65, 168, .14);
+    }
+
+        .skills-header h1 {
+            font-weight: 750;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .skills-header p {
+            opacity: .92;
+            margin-bottom: 22px;
+        }
+
+    .add-skill-btn {
+        background: white;
+        color: #5946b2;
+        border-radius: 10px;
+        padding: 11px 22px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+        transition: .2s;
+    }
+
+        .add-skill-btn:hover {
+            background: #eeeaff;
+            color: #49369f;
+            transform: translateY(-2px);
+        }
+
+    .section-title {
+        color: #30275e;
+        font-weight: 750;
+        margin-bottom: 22px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .count-badge {
+        font-size: 13px;
+        font-weight: 700;
+        padding: 5px 11px;
+        border-radius: 20px;
+        background: #eae5fb;
+        color: #654ba4;
+    }
+
+    .skill-card {
+        background: white;
+        border: 1px solid #eeeafa;
+        border-radius: 18px;
+        padding: 24px;
+        height: 100%;
+        box-shadow: 0 5px 18px rgba(55, 40, 110, .05);
+        transition: .25s ease;
+    }
+
+        .skill-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(55, 40, 110, .09);
+        }
+
+    .skill-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 17px;
+    }
+
+        .skill-icon svg {
+            width: 23px;
+            height: 23px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    .offered-icon {
+        background: #e6f5ee;
+        color: #368765;
+    }
+
+    .wanted-icon {
+        background: #f0eaff;
+        color: #7655b3;
+    }
+
+    .skill-card h5 {
+        color: #30275e;
+        font-weight: 750;
+        margin-bottom: 10px;
+    }
+
+    .skill-category {
+        color: #806bc2;
+        font-size: 12px;
+        font-weight: 650;
+        background: #f2efff;
+        border-radius: 20px;
+        padding: 6px 12px;
+        display: inline-block;
+        margin-bottom: 14px;
+    }
+
+    .skill-description {
+        color: #77738a;
+        font-size: 14px;
+        min-height: 42px;
+        line-height: 1.6;
+        margin-bottom: 17px;
+    }
+
+    .verification-area {
+        border-top: 1px solid #f0edf6;
+        padding-top: 15px;
+        margin-top: 8px;
+    }
+
+    .verification-label {
+        color: #777184;
+        font-size: 12px;
+        font-weight: 650;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border-radius: 20px;
+        padding: 7px 12px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+        .status-badge::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+    .status-not-submitted {
+        background: #f1eff6;
+        color: #706b7d;
+    }
+
+    .status-pending {
+        background: #fff3d9;
+        color: #9b6b12;
+    }
+
+    .status-verified {
+        background: #e3f5eb;
+        color: #287b50;
+    }
+
+    .status-rejected {
+        background: #fde9eb;
+        color: #bd4654;
+    }
+
+    .rejection-feedback {
+        background: #fff5f5;
+        border: 1px solid #f5d8dc;
+        border-left: 4px solid #bd4654;
+        border-radius: 10px;
+        padding: 13px;
+        margin-top: 14px;
+    }
+
+        .rejection-feedback h6 {
+            color: #bd4654;
+            font-size: 12px;
+            font-weight: 750;
+            margin-bottom: 7px;
+        }
+
+        .rejection-feedback p {
+            color: #62505a;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+    .action-btn {
+        display: inline-block;
+        text-decoration: none;
+        border-radius: 9px;
+        padding: 9px 14px;
+        font-size: 12px;
+        font-weight: 700;
+        transition: .2s;
+        margin-top: 12px;
+    }
+
+    .verify-btn {
+        background: #eee9fb;
+        color: #63459f;
+    }
+
+        .verify-btn:hover {
+            background: #e1d8f6;
+            color: #493080;
+        }
+
+    .edit-btn {
+        background: #eeeaff;
+        color: #5946b2;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 15px;
+        font-size: 13px;
+        font-weight: 650;
+        text-decoration: none;
+    }
+
+    .delete-btn {
+        background: #fff0f1;
+        color: #d34c5a;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 15px;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    .empty-state {
+        background: white;
+        border: 1px dashed #c9bde9;
+        border-radius: 17px;
+        padding: 35px 20px;
+        text-align: center;
+        color: #817b99;
+    }
+
+        .empty-state h5 {
+            color: #493b82;
+            font-weight: 700;
+        }
+
+    .alert {
+        border-radius: 12px;
+    }
+
+    .skill-actions {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 17px;
+    }
+
+    @@media (max-width: 576px) {
+        .skills-header {
+            padding: 27px 22px;
+        }
+
+            .skills-header h1 {
+                font-size: 25px;
+            }
+
+        .skill-card {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="skills-page">
+    <div class="container">
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show">
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <div class="skills-header">
+            <h1>My Skills</h1>
+            <p>
+                Share what you know and discover what you want to learn.
+                Grow together with the Exovia community.
+            </p>
+
+            <a asp-action="Create" class="add-skill-btn">
+                + Add New Skill
+            </a>
+        </div>
+
+        <!-- Offered Skills -->
+        <section class="mb-5">
+
+            <h3 class="section-title">
+                Skills I Can Teach
+                <span class="count-badge">@offeredSkills.Count</span>
+            </h3>
+
+            @if (offeredSkills.Any())
+            {
+                <div class="row g-4">
+
+                    @foreach (var skill in offeredSkills)
+                    {
+                        var status = skill.Verification?.Status ?? "Not Submitted";
+
+                        <div class="col-md-6 col-lg-4">
+                            <div class="skill-card">
+
+                                <div class="skill-icon offered-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 3 3 8l9 5 9-5-9-5Z" />
+                                        <path d="m3 12 9 5 9-5" />
+                                        <path d="m3 16 9 5 9-5" />
+                                    </svg>
+                                </div>
+
+                                <h5>@skill.Name</h5>
+
+                                <span class="skill-category">
+                                    @(skill.Category?.Name ?? "Uncategorized")
+                                </span>
+
+                                <p class="skill-description">
+                                    @(string.IsNullOrWhiteSpace(skill.Description)
+                                        ? "No description added."
+                                        : skill.Description)
+                                </p>
+
+                                <div class="verification-area">
+
+                                    <span class="verification-label">
+                                        VERIFICATION STATUS
+                                    </span>
+
+                                    @if (status == "Verified")
+                                    {
+                                        <span class="status-badge status-verified">
+                                            Verified
+                                        </span>
+                                    }
+                                    else if (status == "Pending")
+                                    {
+                                        <span class="status-badge status-pending">
+                                            Pending Review
+                                        </span>
+                                    }
+                                    else if (status == "Rejected")
+                                    {
+                                        <span class="status-badge status-rejected">
+                                            Rejected
+                                        </span>
+
+                                        @if (!string.IsNullOrWhiteSpace(skill.Verification?.AdminRemarks))
+                                        {
+                                            <div class="rejection-feedback">
+                                                <h6>ADMIN FEEDBACK</h6>
+                                                <p>@skill.Verification.AdminRemarks</p>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="rejection-feedback">
+                                                <h6>ADMIN FEEDBACK</h6>
+                                                <p>Please contact the administrator for more details.</p>
+                                            </div>
+                                        }
+
+                                        <p class="text-muted small mt-2 mb-0">
+                                            Please update your documents according to the feedback and resubmit.
+                                        </p>
+
+                                        <div>
+                                            <a asp-controller="Verification"
+                                               asp-action="Submit"
+                                               asp-route-skillId="@skill.Id"
+                                               class="action-btn verify-btn">
+                                                Resubmit Documents
+                                            </a>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge status-not-submitted">
+                                            Not Submitted
+                                        </span>
+
+                                        <div>
+                                            <a asp-controller="Verification"
+                                               asp-action="Submit"
+                                               asp-route-skillId="@skill.Id"
+                                               class="action-btn verify-btn">
+                                                Verify Skill
+                                            </a>
+                                        </div>
+                                    }
+
+                                </div>
+
+                                <div class="skill-actions">
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@skill.Id"
+                                       class="edit-btn">
+                                        Edit
+                                    </a>
+
+                                    <form asp-action="Delete"
+                                          asp-route-id="@skill.Id"
+                                          method="post"
+                                          onsubmit="return confirm('Are you sure you want to delete this skill?');">
+
+                                        <button type="submit" class="delete-btn">
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <h5>No Offered Skills Yet</h5>
+                    <p>You haven't added any skills that you can teach.</p>
+
+                    <a asp-action="Create" class="edit-btn">
+                        Add a Skill
+                    </a>
+                </div>
+            }
+
+        </section>
+
+        <!-- Wanted Skills -->
+        <section>
+
+            <h3 class="section-title">
+                Skills I Want to Learn
+                <span class="count-badge">@wantedSkills.Count</span>
+            </h3>
+
+            @if (wantedSkills.Any())
+            {
+                <div class="row g-4">
+
+                    @foreach (var skill in wantedSkills)
+                    {
+                        <div class="col-md-6 col-lg-4">
+                            <div class="skill-card">
+
+                                <div class="skill-icon wanted-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z" />
+                                        <path d="M4 17a2.5 2.5 0 0 1 2.5-2.5H20" />
+                                    </svg>
+                                </div>
+
+                                <h5>@skill.Name</h5>
+
+                                <span class="skill-category">
+                                    @(skill.Category?.Name ?? "Uncategorized")
+                                </span>
+
+                                <p class="skill-description">
+                                    @(string.IsNullOrWhiteSpace(skill.Description)
+                                        ? "No description added."
+                                        : skill.Description)
+                                </p>
+
+                                <div class="skill-actions">
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@skill.Id"
+                                       class="edit-btn">
+                                        Edit
+                                    </a>
+
+                                    <form asp-action="Delete"
+                                          asp-route-id="@skill.Id"
+                                          method="post"
+                                          onsubmit="return confirm('Are you sure you want to delete this skill?');">
+
+                                        <button type="submit" class="delete-btn">
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <h5>No Wanted Skills Yet</h5>
+                    <p>You haven't added any skills you want to learn.</p>
+
+                    <a asp-action="Create" class="edit-btn">
+                        Add a Skill
+                    </a>
+                </div>
+            }
+
+        </section>
+
+    </div>
+</div>

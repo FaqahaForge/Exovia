@@ -1,0 +1,289 @@
+﻿@model Exovia.ViewModels.StudentProfileViewModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<style>
+    .profile-page {
+        min-height: 85vh;
+        padding: 45px 15px;
+        background: #f5f3ff;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .profile-container {
+        max-width: 1050px;
+        margin: auto;
+    }
+
+    .profile-heading {
+        margin-bottom: 28px;
+    }
+
+        .profile-heading h2 {
+            color: #211b45;
+            font-weight: 750;
+            font-size: 30px;
+        }
+
+        .profile-heading p {
+            color: #77738c;
+            margin-top: 6px;
+        }
+
+    .profile-card {
+        background: white;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 12px 35px rgba(42, 31, 91, 0.08);
+    }
+
+    .profile-banner {
+        height: 175px;
+        background: linear-gradient(120deg, #31216e, #7354d6, #a78bfa);
+        position: relative;
+    }
+
+    .profile-content {
+        padding: 0 38px 38px;
+    }
+
+    .profile-top {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        margin-top: -65px;
+        position: relative;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .avatar {
+        width: 125px;
+        height: 125px;
+        border-radius: 50%;
+        background: #ede9fe;
+        border: 6px solid white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6043c6;
+        font-size: 43px;
+        font-weight: 700;
+        overflow: hidden;
+    }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .edit-btn {
+        background: #6043c6;
+        color: white;
+        padding: 11px 23px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        border: none;
+        transition: 0.3s;
+    }
+
+        .edit-btn:hover {
+            background: #432b9c;
+            color: white;
+        }
+
+    .student-name {
+        color: #211b45;
+        font-size: 27px;
+        font-weight: 750;
+        margin-top: 18px;
+    }
+
+    .student-institution {
+        color: #77738c;
+        font-size: 15px;
+        margin-top: 5px;
+    }
+
+    .section-title {
+        color: #31216e;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 35px 0 18px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #eeeaf8;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .info-item {
+        background: #faf9ff;
+        border: 1px solid #eeeaf8;
+        padding: 18px;
+        border-radius: 13px;
+    }
+
+    .info-label {
+        display: block;
+        color: #89849e;
+        font-size: 13px;
+        margin-bottom: 7px;
+    }
+
+    .info-value {
+        color: #302653;
+        font-size: 15px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .introduction {
+        background: #faf9ff;
+        border: 1px solid #eeeaf8;
+        padding: 20px;
+        border-radius: 13px;
+        color: #625d76;
+        line-height: 1.8;
+        min-height: 85px;
+        white-space: pre-wrap;
+    }
+
+    .empty-value {
+        color: #aaa5b9;
+        font-weight: 400;
+        font-style: italic;
+    }
+
+    @@media (max-width: 600px) {
+        .profile-content {
+            padding: 0 20px 25px;
+        }
+
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .profile-top {
+            align-items: center;
+        }
+
+        .profile-heading h2 {
+            font-size: 25px;
+        }
+    }
+</style>
+
+<div class="profile-page">
+    <div class="profile-container">
+
+        <div class="profile-heading">
+            <h2>My Profile</h2>
+            <p>Manage your personal information and student identity.</p>
+        </div>
+
+        <div class="profile-card">
+
+            <div class="profile-banner"></div>
+
+            <div class="profile-content">
+
+                <div class="profile-top">
+
+                    <div class="avatar">
+                        @if (!string.IsNullOrEmpty(Model.ProfilePicture))
+                        {
+                            <img src="@Model.ProfilePicture" alt="Profile Picture" />
+                        }
+                        else
+                        {
+                            @(string.IsNullOrWhiteSpace(Model.FullName)
+                                ? "S"
+                                : Model.FullName.Trim().Substring(0, 1).ToUpper())
+                        }
+                    </div>
+                    <a asp-action="Edit" class="edit-btn">
+                        Edit Profile
+                    </a>
+
+                </div>
+
+                <h3 class="student-name">
+                    @(string.IsNullOrWhiteSpace(Model.FullName)
+                        ? "Student Name"
+                        : Model.FullName)
+                </h3>
+
+                <p class="student-institution">
+                    @(string.IsNullOrWhiteSpace(Model.Institution)
+                        ? "Institution not added"
+                        : Model.Institution)
+                </p>
+
+                <h4 class="section-title">Personal Information</h4>
+
+                <div class="info-grid">
+
+                    <div class="info-item">
+                        <span class="info-label">Full Name</span>
+                        <span class="info-value">
+                            @(Model.FullName ?? "Not provided")
+                        </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Email Address</span>
+                        <span class="info-value">
+                            @(Model.Email ?? "Not provided")
+                        </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Institution</span>
+                        <span class="info-value">
+                            @(Model.Institution ?? "Not provided")
+                        </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Department</span>
+                        <span class="info-value">
+                            @(Model.Department ?? "Not added yet")
+                        </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Current Semester</span>
+                        <span class="info-value">
+                            @(Model.Semester?.ToString() ?? "Not added yet")
+                        </span>
+                    </div>
+
+                </div>
+
+                <h4 class="section-title">About Me</h4>
+
+                <div class="introduction">
+                    @if (string.IsNullOrWhiteSpace(Model.Introduction))
+                    {
+                        <span class="empty-value">
+                            No introduction added yet. Tell other students about yourself!
+                        </span>
+                    }
+                    else
+                    {
+                        @Model.Introduction
+                    }
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

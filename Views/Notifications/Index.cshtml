@@ -1,0 +1,338 @@
+﻿@model List<Exovia.Models.Notification>
+
+@{
+    ViewData["Title"] = "Notifications";
+    var unreadCount = Model.Count(n => !n.IsRead);
+}
+
+<style>
+    .notifications-page {
+        max-width: 1000px;
+        margin: 38px auto;
+        padding: 0 18px;
+    }
+
+    /* HEADER */
+
+    .notifications-heading {
+        background: linear-gradient(120deg, #d8d0f0, #ded5f2, #e9def7);
+        border: 1px solid #d4c8eb;
+        border-radius: 23px;
+        padding: 30px 34px;
+        margin-bottom: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .heading-content h2 {
+        color: #443263;
+        font-weight: 800;
+        margin-bottom: 7px;
+        font-size: 27px;
+    }
+
+    .heading-content p {
+        color: #6f6485;
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .notification-icon {
+        width: 65px;
+        height: 65px;
+        border-radius: 20px;
+        background: #f8f5ff;
+        color: #6845a2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        box-shadow: 0 5px 18px rgba(100, 75, 150, .12);
+        flex-shrink: 0;
+    }
+
+    /* SUMMARY */
+
+    .notification-summary {
+        background: white;
+        border: 1px solid #e5dcf1;
+        border-radius: 16px;
+        padding: 17px 21px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+        box-shadow: 0 4px 15px rgba(50, 30, 80, .04);
+    }
+
+    .summary-label {
+        color: #55466d;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .unread-count {
+        color: #604095;
+        background: #e6def4;
+        padding: 6px 13px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 13px;
+        margin-left: 7px;
+    }
+
+    .mark-all-btn {
+        background: #e2daf2;
+        color: #604095;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+        .mark-all-btn:hover {
+            background: #d5c8eb;
+        }
+
+    /* NOTIFICATION CARDS */
+
+    .notification-card {
+        background: white;
+        border: 1px solid #e9e2f2;
+        border-left: 5px solid #b9a5dc;
+        border-radius: 15px;
+        padding: 21px 23px;
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        box-shadow: 0 4px 14px rgba(50, 30, 80, .035);
+        transition: transform .2s, box-shadow .2s;
+    }
+
+        .notification-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(50, 30, 80, .07);
+        }
+
+        .notification-card.unread {
+            background: #f7f3fc;
+            border-left-color: #7651b5;
+        }
+
+    .notification-content h5 {
+        color: #433255;
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: 7px;
+    }
+
+    .notification-content p {
+        color: #716780;
+        margin-bottom: 9px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .notification-date {
+        color: #92869f;
+        font-size: 12px;
+    }
+
+    .read-status {
+        color: #47866e;
+        background: #e4f5ed;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .mark-read-btn {
+        background: #7651b5;
+        color: white;
+        border: none;
+        padding: 9px 14px;
+        border-radius: 9px;
+        font-weight: 600;
+        font-size: 12px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: .2s;
+    }
+
+        .mark-read-btn:hover {
+            background: #604095;
+        }
+
+    /* EMPTY STATE */
+
+    .empty-notifications {
+        background: linear-gradient(145deg, #ffffff, #f0eafa);
+        border: 1px solid #ded3ef;
+        border-radius: 21px;
+        padding: 55px 20px;
+        text-align: center;
+        box-shadow: 0 6px 22px rgba(80, 55, 120, .06);
+    }
+
+    .empty-icon {
+        width: 86px;
+        height: 86px;
+        border-radius: 28px;
+        background: linear-gradient(135deg, #d9d0f1, #e5d8f4);
+        color: #6845a2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 35px;
+    }
+
+    .empty-notifications h4 {
+        color: #443263;
+        font-weight: 800;
+        margin-bottom: 9px;
+    }
+
+    .empty-notifications p {
+        color: #7d718e;
+        font-size: 14px;
+        margin: 0;
+        line-height: 1.7;
+    }
+
+    /* RESPONSIVE */
+
+    @@media(max-width: 600px) {
+        .notifications-heading {
+            padding: 23px;
+        }
+
+        .notification-card {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .notification-icon {
+            width: 55px;
+            height: 55px;
+            font-size: 23px;
+        }
+    }
+</style>
+
+<div class="notifications-page">
+
+    <!-- HEADER -->
+    <div class="notifications-heading">
+
+        <div class="heading-content">
+            <h2>Notifications</h2>
+            <p>Your exchange activity and important updates, all in one place.</p>
+        </div>
+
+        <div class="notification-icon">
+            <span>♧</span>
+        </div>
+
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="notification-summary">
+
+        <div class="summary-label">
+            Your Updates
+
+            <span class="unread-count">
+                @unreadCount Unread
+            </span>
+        </div>
+
+        @if (unreadCount > 0)
+        {
+            <form asp-action="MarkAllAsRead" method="post">
+                @Html.AntiForgeryToken()
+
+                <button type="submit" class="mark-all-btn">
+                    Mark All as Read
+                </button>
+            </form>
+        }
+
+    </div>
+
+    <!-- NOTIFICATIONS LIST -->
+    @if (Model.Any())
+    {
+        @foreach (var notification in Model)
+        {
+            <div class="notification-card @(notification.IsRead ? "" : "unread")">
+
+                <div class="notification-content">
+
+                    <h5>@notification.Title</h5>
+
+                    <p>@notification.Message</p>
+
+                    <span class="notification-date">
+                        @notification.CreatedAt.ToString("dd MMM yyyy, hh:mm tt")
+                    </span>
+
+                </div>
+
+                @if (notification.IsRead)
+                {
+                    <span class="read-status">
+                        Read
+                    </span>
+                }
+                else
+                {
+                    <form asp-action="MarkAsRead" method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="id"
+                               value="@notification.Id" />
+
+                        <button type="submit" class="mark-read-btn">
+                            Mark as Read
+                        </button>
+
+                    </form>
+                }
+
+            </div>
+        }
+    }
+    else
+    {
+        <!-- EMPTY STATE -->
+        <div class="empty-notifications">
+
+            <div class="empty-icon">
+                ♡
+            </div>
+
+            <h4>You're All Caught Up!</h4>
+
+            <p>
+                No notifications yet. When students interact with your
+                exchange requests, updates will appear here.
+            </p>
+
+        </div>
+    }
+
+</div>

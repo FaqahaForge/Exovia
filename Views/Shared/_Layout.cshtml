@@ -1,0 +1,371 @@
+﻿@using Microsoft.EntityFrameworkCore
+@using System.Security.Claims
+@using Exovia.Data
+
+@{
+    var unreadNotificationCount = 0;
+    var unreadMessageCount = 0;
+
+    if (User.Identity != null &&
+        User.Identity.IsAuthenticated &&
+        User.IsInRole("Student"))
+    {
+        var notificationContext = Context.RequestServices
+            .GetRequiredService<ExoviaDbContext>();
+
+        var currentUserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        if (currentUserId != null)
+        {
+            unreadNotificationCount = notificationContext.Notifications
+                .Count(n => n.UserId == currentUserId && !n.IsRead);
+
+            unreadMessageCount = notificationContext.Messages
+                .Count(m => m.ReceiverId == currentUserId && !m.IsRead);
+        }
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Exovia</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Exovia.styles.css" asp-append-version="true" />
+
+    <style>
+        body {
+            background: #fbf9ff;
+            color: #332b43;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* NAVBAR */
+
+        .exovia-navbar {
+            background: #ffffff;
+            border-bottom: 1px solid #eee8f7;
+            box-shadow: 0 4px 20px rgba(70, 50, 110, 0.06);
+            padding: 13px 0;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .exovia-brand {
+            color: #7054ae !important;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-decoration: none;
+        }
+
+            .exovia-brand:hover {
+                color: #56358f !important;
+            }
+
+        .brand-dot {
+            color: #b58add;
+        }
+
+        .exovia-navbar .navbar-nav {
+            align-items: center;
+            gap: 5px;
+        }
+
+        .exovia-navbar .nav-link {
+            color: #554c68 !important;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 15px !important;
+            border-radius: 10px;
+            transition: all 0.25s ease;
+        }
+
+            .exovia-navbar .nav-link:hover {
+                background: #f1edfa;
+                color: #7054ae !important;
+            }
+
+        /* NOTIFICATION BADGE */
+
+        .notification-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            background: #7651b5;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 20px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        /* PROFILE DROPDOWN */
+
+        .profile-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #7054ae !important;
+            padding: 8px 12px !important;
+            border-radius: 12px;
+        }
+
+            .profile-dropdown-toggle:hover {
+                background: #f1edfa;
+            }
+
+        .profile-chevron {
+            font-size: 17px;
+            line-height: 1;
+        }
+
+        .exovia-profile-menu {
+            border: 1px solid #eee8f7;
+            border-radius: 13px;
+            padding: 8px;
+            min-width: 175px;
+            box-shadow: 0 8px 25px rgba(70, 50, 110, 0.12);
+            margin-top: 12px !important;
+        }
+
+            .exovia-profile-menu .dropdown-item {
+                padding: 10px 13px;
+                border-radius: 8px;
+                color: #554c68;
+                font-size: 14px;
+                font-weight: 500;
+            }
+
+                .exovia-profile-menu .dropdown-item:hover {
+                    background: #f1edfa;
+                    color: #7054ae;
+                }
+
+            .exovia-profile-menu .logout-item {
+                color: #d04c65;
+            }
+
+                .exovia-profile-menu .logout-item:hover {
+                    background: #fff0f2;
+                    color: #c03955;
+                }
+
+        /* MOBILE TOGGLER */
+
+        .exovia-navbar .navbar-toggler {
+            border: 1px solid #e5ddf3;
+            border-radius: 10px;
+            padding: 7px 10px;
+        }
+
+            .exovia-navbar .navbar-toggler:focus {
+                box-shadow: 0 0 0 3px rgba(112, 84, 174, 0.13);
+            }
+
+        /* MAIN CONTENT */
+
+        .exovia-main {
+            min-height: 75vh;
+            padding-top: 20px;
+            padding-bottom: 40px;
+        }
+
+        /* FOOTER */
+
+        .exovia-footer {
+            background: #ffffff;
+            border-top: 1px solid #eee8f7;
+            padding: 22px 0;
+            color: #777184;
+            font-size: 13px;
+        }
+
+            .exovia-footer a {
+                color: #7054ae;
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+                .exovia-footer a:hover {
+                    color: #56358f;
+                    text-decoration: underline;
+                }
+
+        /* RESPONSIVE */
+
+        @@media (max-width: 991px) {
+            .exovia-navbar .navbar-nav {
+                align-items: stretch;
+                padding-top: 12px;
+            }
+
+            .exovia-navbar .nav-link {
+                padding: 11px 14px !important;
+            }
+
+            .exovia-profile-menu {
+                margin-top: 5px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg exovia-navbar">
+            <div class="container-fluid px-lg-4">
+
+                <!-- BRAND -->
+                <a class="navbar-brand exovia-brand"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+                    exovia<span class="brand-dot">.</span>
+                </a>
+
+                <!-- MOBILE MENU -->
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#exoviaNavbar"
+                        aria-controls="exoviaNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="exoviaNavbar">
+
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            @if (User.IsInRole("Student"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Student"
+                                       asp-action="Dashboard">
+                                        Dashboard
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="LearningRequests"
+                                       asp-action="Index">
+                                        Requests
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Notifications"
+                                       asp-action="Index">
+                                        Notifications
+
+                                        @if (unreadNotificationCount > 0)
+                                        {
+                                            <span class="notification-badge">
+                                                @unreadNotificationCount
+                                            </span>
+                                        }
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Messages" asp-action="Index">
+                                        Messages
+
+                                        @if (unreadMessageCount > 0)
+                                        {
+                                            <span class="notification-badge">
+                                                @unreadMessageCount
+                                            </span>
+                                        }
+                                    </a>
+                                </li>
+                            }
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Admin"
+                                       asp-action="Dashboard">
+                                        Admin Dashboard
+                                    </a>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Home"
+                                   asp-action="Index">
+                                    Home
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+
+                    <!-- PROFILE / LOGIN / REGISTER -->
+                    <partial name="_LoginPartial" />
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- PAGE CONTENT -->
+
+    <div class="container-fluid px-lg-4">
+        <main role="main" class="exovia-main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer class="exovia-footer">
+        <div class="container-fluid px-lg-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                <span>
+                    &copy; 2026 Exovia. All rights reserved.
+                </span>
+
+                <a asp-controller="Home" asp-action="Privacy">
+                    Privacy Policy
+                </a>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

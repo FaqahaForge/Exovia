@@ -1,0 +1,179 @@
+﻿@{
+    ViewData["Title"] = "Submit Feedback";
+    var exchange = ViewBag.Request as Exovia.Models.LearningRequest;
+    var student = ViewBag.ReviewedStudent as Exovia.Models.ApplicationUser;
+}
+
+<style>
+    .feedback-page {
+        min-height: 75vh;
+        padding: 55px 15px;
+        background: linear-gradient(135deg, #fbf9ff, #f0e8fb);
+    }
+
+    .feedback-card {
+        max-width: 650px;
+        margin: auto;
+        padding: 38px;
+        background: white;
+        border-radius: 22px;
+        box-shadow: 0 12px 35px rgba(75, 49, 120, .10);
+    }
+
+    .feedback-heading {
+        color: #56358f;
+        font-size: 28px;
+        font-weight: 750;
+        margin-bottom: 8px;
+    }
+
+    .feedback-subtitle {
+        color: #77718a;
+        margin-bottom: 28px;
+    }
+
+    .student-box {
+        background: #f3effb;
+        border-radius: 14px;
+        padding: 17px 20px;
+        margin-bottom: 25px;
+    }
+
+    .student-name {
+        color: #56358f;
+        font-weight: 700;
+        font-size: 18px;
+    }
+
+    .rating-options {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        gap: 10px;
+        margin: 12px 0 25px;
+    }
+
+        .rating-options input {
+            display: none;
+        }
+
+        .rating-options label {
+            font-size: 38px;
+            color: #d8d2e2;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+            .rating-options label:hover,
+            .rating-options label:hover ~ label,
+            .rating-options input:checked ~ label {
+                color: #f0b43c;
+            }
+
+    .form-label {
+        color: #45365f;
+        font-weight: 650;
+        margin-bottom: 9px;
+    }
+
+    .review-input {
+        width: 100%;
+        min-height: 130px;
+        border: 1px solid #ded6eb;
+        border-radius: 12px;
+        padding: 14px;
+        resize: vertical;
+        outline: none;
+    }
+
+        .review-input:focus {
+            border-color: #8764bd;
+            box-shadow: 0 0 0 3px rgba(135, 100, 189, .12);
+        }
+
+    .submit-feedback {
+        border: none;
+        border-radius: 11px;
+        padding: 13px 25px;
+        background: linear-gradient(120deg, #6845a2, #9676c9);
+        color: white;
+        font-weight: 650;
+        cursor: pointer;
+        margin-top: 22px;
+    }
+
+        .submit-feedback:hover {
+            opacity: .92;
+        }
+
+    .cancel-feedback {
+        color: #7651b5;
+        text-decoration: none;
+        margin-left: 15px;
+        font-weight: 600;
+    }
+
+    @@media (max-width: 600px) {
+        .feedback-card {
+            padding: 25px 20px;
+        }
+    }
+</style>
+
+<div class="feedback-page">
+    <div class="feedback-card">
+
+        <h2 class="feedback-heading">Share Your Experience</h2>
+
+        <p class="feedback-subtitle">
+            Your feedback helps build a trusted learning community on Exovia.
+        </p>
+
+        <div class="student-box">
+            <div style="font-size:13px; color:#77718a;">You are reviewing</div>
+            <div class="student-name">
+                @(student?.FullName ?? "Student")
+            </div>
+            <div style="font-size:13px; color:#77718a; margin-top:5px;">
+                Exchange: @(exchange?.Skill?.Name ?? "Skill Exchange")
+            </div>
+        </div>
+
+        <form asp-controller="Feedback" asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="requestId" value="@exchange?.Id" />
+
+            <label class="form-label">How would you rate this experience?</label>
+
+            <div class="rating-options">
+                @for (int i = 5; i >= 1; i--)
+                {
+                    <input type="radio" id="rating-@i" name="rating" value="@i" required />
+                    <label for="rating-@i" title="@i out of 5">★</label>
+                }
+            </div>
+
+            <label for="review" class="form-label">
+                Write a Review <span style="color:#999; font-weight:400;">(Optional)</span>
+            </label>
+
+            <textarea id="review"
+                      name="review"
+                      class="review-input"
+                      maxlength="1000"
+                      placeholder="Share your experience with this student..."></textarea>
+
+            <button type="submit" class="submit-feedback">
+                Submit Feedback
+            </button>
+
+            <a asp-controller="LearningRequests"
+               asp-action="Index"
+               class="cancel-feedback">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+</div>

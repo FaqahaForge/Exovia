@@ -1,0 +1,102 @@
+﻿@model Exovia.Models.SkillCategory
+
+@{
+    ViewData["Title"] = "Edit Skill Category";
+}
+
+<style>
+    .category-form-page {
+        max-width: 650px;
+        margin: 35px auto;
+        padding: 30px;
+        background: white;
+        border: 1px solid #eee7f7;
+        border-radius: 18px;
+        box-shadow: 0 5px 22px rgba(70, 45, 110, .06);
+    }
+
+        .category-form-page h2 {
+            color: #49336f;
+            font-weight: 700;
+        }
+
+    .subtitle {
+        color: #777;
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        color: #49336f;
+        font-weight: 600;
+    }
+
+    .form-control {
+        border: 1px solid #ded5eb;
+        border-radius: 9px;
+        padding: 11px 13px;
+    }
+
+        .form-control:focus {
+            border-color: #7651b5;
+            box-shadow: 0 0 0 3px rgba(118, 81, 181, .12);
+        }
+
+    .save-btn {
+        background: linear-gradient(135deg, #7651b5, #6845a2);
+        color: white;
+        border: none;
+        padding: 11px 23px;
+        border-radius: 9px;
+        font-weight: 600;
+    }
+
+        .save-btn:hover {
+            opacity: .9;
+        }
+
+    .back-btn {
+        color: #6845a2;
+        text-decoration: none;
+        font-weight: 600;
+        margin-left: 12px;
+    }
+</style>
+
+<div class="category-form-page">
+
+    <h2>Edit Skill Category</h2>
+    <p class="subtitle">
+        Update the category details below.
+    </p>
+
+    <form asp-action="Edit" method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="Id" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-4">
+            <label asp-for="Name" class="form-label">Category Name</label>
+            <input asp-for="Name" class="form-control"
+                   placeholder="Enter category name" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Description" class="form-label">
+                Description (Optional)
+            </label>
+            <textarea asp-for="Description" class="form-control"
+                      rows="4"
+                      placeholder="Write a short description..."></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="save-btn">Update Category</button>
+
+        <a asp-action="Index" class="back-btn">Cancel</a>
+
+    </form>
+</div>
